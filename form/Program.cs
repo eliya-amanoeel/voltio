@@ -8,6 +8,8 @@ using MailKit.Net.Smtp;
 using MailKit.Security;
 using MimeKit;
 
+const int MaxMessageLength = 10_000; // same limit as in src/pages/Kontakt.jsx
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOptions<SmtpOptions>()
     .Bind(builder.Configuration.GetSection("Smtp"))
@@ -26,13 +28,17 @@ app.MapPost("/send.ashx", async (HttpContext ctx, Microsoft.Extensions.Options.I
     var lastName  = Sanitize(form["lastName"]);
     var email     = Sanitize(form["email"]);
     var phone     = Sanitize(form["phone"]);
-    var message   = Sanitize(form["message"]);
+    var message   = NormalizeMessage(form["message"]);
 
     if (string.IsNullOrWhiteSpace(firstName) ||
         string.IsNullOrWhiteSpace(lastName)  ||
         string.IsNullOrWhiteSpace(email)     ||
         string.IsNullOrWhiteSpace(message)   ||
         !IsValidEmail(email))
+        return Reply(ctx, false, validation: true);
+
+    // Reject instead of cutting, so a message never loses its end unnoticed. A line break counts as one character.
+    if (message.Length > MaxMessageLength)
         return Reply(ctx, false, validation: true);
 
     // Phone is optional — validate format only if provided
@@ -53,7 +59,7 @@ app.MapPost("/send.ashx", async (HttpContext ctx, Microsoft.Extensions.Options.I
             $"Namn:     {firstName} {lastName}\r\n" +
             $"E-post:   {email}\r\n" +
             $"Telefon:  {(string.IsNullOrWhiteSpace(phone) ? "—" : phone)}\r\n" +
-            $"\r\nMeddelande:\r\n{message}");
+            $"\r\nMeddelande:\r\n{message.Replace("\n", "\r\n")}");
         msg.Body = body;
 
         using var client = new SmtpClient();
@@ -95,6 +101,11 @@ static string Sanitize(string? input)
     var trimmed = input.Trim().Replace("\r", "").Replace("\n", "");
     return trimmed.Length > 2000 ? trimmed[..2000] : trimmed;
 }
+
+// Only for the message, which goes into the plain-text body and never into a header, so line breaks are safe.
+// Browsers send \r\n and the page's JavaScript sends \n; use \n here, the mail body gets \r\n.
+static string NormalizeMessage(string? input) =>
+    input == null ? string.Empty : input.Trim().ReplaceLineEndings("\n");
 
 static bool IsValidEmail(string email) =>
     Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.IgnoreCase);

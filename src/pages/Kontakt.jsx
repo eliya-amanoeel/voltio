@@ -4,6 +4,8 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 
+const MAX_MESSAGE_LENGTH = 10000 // same limit as in form/Program.cs
+
 const schema = z.object({
   firstName: z.string().min(1, 'Ange förnamn'),
   lastName:  z.string().min(1, 'Ange efternamn'),
@@ -12,7 +14,8 @@ const schema = z.object({
     const digits = v.replace(/[\s\-()+]/g, '')
     return /^\d{7,15}$/.test(digits)
   }, 'Ogiltigt telefonnummer (7–15 siffror)'),
-  message: z.string().min(1, 'Skriv ett meddelande'),
+  message: z.string().min(1, 'Skriv ett meddelande')
+    .max(MAX_MESSAGE_LENGTH, 'Meddelandet får vara högst 10 000 tecken'),
 })
 
 export default function Kontakt() {
