@@ -17,10 +17,38 @@ Environment=DOTNET_NOLOGO=1
 Restart=on-failure
 RestartSec=5
 
+# The service reads its own files, answers Caddy on 127.0.0.1:5080 and mails through one.com.
+# Everything else is shut.
+# Files: all read-only, no home folders, an empty /tmp of its own.
 NoNewPrivileges=true
-ProtectSystem=full
+ProtectSystem=strict
 ProtectHome=true
 PrivateTmp=true
+# The machine: only the plain devices (null, random); no kernel settings, modules or logs,
+# no clock, hostname or control groups.
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+# No special powers, and no way to gain any.
+CapabilityBoundingSet=
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+# Network: internet and local sockets only. AF_NETLINK is how a program asks Linux which
+# addresses the machine has, which looking up send.one.com does.
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+# System calls: the set Debian's own services run with, without the privileged ones.
+# Anything else is refused with an error instead of stopping the service.
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+# Not MemoryDenyWriteExecute: .NET turns its code into machine code while it runs.
 
 [Install]
 WantedBy=multi-user.target

@@ -83,3 +83,23 @@ and check it arrives in `info@voltioel.se`, with Reply-To set to the address you
 entered.
 
 Errors go to the journal: `journalctl -u voltio-form -n 50`.
+
+## Changing `voltio-form.service` later (container, as root)
+
+The unit is copied by hand, so a change to it here reaches the container only
+this way. Keep the old one until the new one works:
+
+```bash
+cp /etc/systemd/system/voltio-form.service /root/voltio-form.service.old
+# copy the new voltio-form.service to /etc/systemd/system/, then:
+systemctl daemon-reload && systemctl restart voltio-form
+systemctl is-active voltio-form                  # active
+journalctl -u voltio-form -n 20                  # no errors
+systemd-analyze security voltio-form | tail -1   # the overall exposure score
+```
+
+Then send one real message through the form on https://voltioel.se/kontakt and
+check it arrives, as in step 4. If the service does not start or the message
+does not arrive, put the old unit back
+(`cp /root/voltio-form.service.old /etc/systemd/system/voltio-form.service`)
+and run `daemon-reload` and `restart` again.
