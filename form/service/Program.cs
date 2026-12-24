@@ -1,7 +1,9 @@
 // Receives the contact form and mails it to info@voltioel.se. Replaced IIS's send.ashx, and keeps its address.
 // Runs behind the container's Caddy, which forwards /send.ashx here and tells it the visitor's address.
 // SMTP settings come from configuration (Smtp__Password via the systemd EnvironmentFile), never from the repo.
-// solidev.se's form service (solidev repo, website/form/) works the same way.
+// The pages it leads to and the rules for what it takes are in appsettings.json, where the site's tests check that they
+// are pages of the site, and the rules the page itself checks. solidev.se's form service (solidev repo, website/form/)
+// works the same way.
 
 using System.Text;
 using System.Text.RegularExpressions;
@@ -18,6 +20,8 @@ builder.Services.AddOptions<SmtpOptions>()
     .Bind(builder.Configuration.GetSection("Smtp"))
     .Validate(o => !string.IsNullOrEmpty(o.Password), "Smtp:Password is not set")
     .ValidateOnStart();
+builder.Services.AddOptions<Pages>().Bind(builder.Configuration.GetSection("Pages")).ValidateOnStart();
+builder.Services.AddOptions<Rules>().Bind(builder.Configuration.GetSection("Rules")).ValidateOnStart();
 builder.Services.AddSingleton<IMailer, SmtpMailer>();
 
 // At most Limits.PerVisitor messages per visitor and hour. The visitor is known by the address the container's Caddy
@@ -39,7 +43,8 @@ var app = builder.Build();
 app.UseForwardedHeaders(new ForwardedHeadersOptions { ForwardedHeaders = ForwardedHeaders.XForwardedFor });
 app.UseRateLimiter();
 
-app.MapPost("/send.ashx", async (HttpContext ctx, IMailer mailer, IOptions<SmtpOptions> smtp, ILogger<Program> log) =>
+app.MapPost("/send.ashx", async (HttpContext ctx, IMailer mailer, IOptions<SmtpOptions> smtp, IOptions<Rules> rules,
+    ILogger<Program> log) =>
 {
     var form = await FormOf(ctx);
     if (form is null)
@@ -60,14 +65,15 @@ app.MapPost("/send.ashx", async (HttpContext ctx, IMailer mailer, IOptions<SmtpO
     var email = OneLine(form["email"]);
     var phone = OneLine(form["phone"]);
     var message = NormalizeMessage(form["message"]);
+    var rule = rules.Value;
     var refused =
         new[] { firstName, lastName, email, message }.Any(field => field.Length == 0) ? "a required field is empty" :
         // Refused rather than cut, so that nothing loses its end unnoticed. A line break counts as one character.
-        new[] { firstName, lastName, email, phone }.Any(field => field.Length > Limits.Field) ? "a field is too long" :
-        message.Length > Limits.Message ? "the message is too long" :
-        !IsValidEmail(email) ? "not an email address" :
+        new[] { firstName, lastName, email, phone }.Any(field => field.Length > rule.Field) ? "a field is too long" :
+        message.Length > rule.Message ? "the message is too long" :
+        !Follows(email, rule.Email) ? "not an email address" :
         // Phone is optional here; the page asks for it.
-        phone.Length > 0 && !IsValidPhone(phone) ? "not a phone number" :
+        phone.Length > 0 && !Follows(phone, rule.Phone) ? "not a phone number" :
         null;
     if (refused is not null)
     {
@@ -104,10 +110,13 @@ static async Task<IFormCollection?> FormOf(HttpContext ctx)
     catch (Exception ex) when (ex is BadHttpRequestException or InvalidDataException or IOException) { return null; }
 }
 
-/// <summary>The page's script asks for JSON: {"ok": true} means sent. A plain post is sent back to the page.</summary>
+/// <summary>The page's script asks for JSON: {"ok": true} means sent. A plain post is sent on to a page.</summary>
 static IResult Reply(HttpContext ctx, Outcome outcome)
 {
-    if (!ctx.Request.Headers.Accept.ToString().Contains("application/json")) return Results.Redirect("/kontakt");
+    var sent = outcome == Outcome.Sent;
+    var pages = ctx.RequestServices.GetRequiredService<IOptions<Pages>>().Value;
+    if (!ctx.Request.Headers.Accept.ToString().Contains("application/json"))
+        return Results.Redirect(sent ? pages.Sent : pages.NotSent);
     var status = outcome switch
     {
         Outcome.Sent => StatusCodes.Status200OK,
@@ -115,7 +124,7 @@ static IResult Reply(HttpContext ctx, Outcome outcome)
         Outcome.TooMany => StatusCodes.Status429TooManyRequests,
         _ => StatusCodes.Status502BadGateway,
     };
-    return Results.Json(new { ok = outcome == Outcome.Sent }, statusCode: status);
+    return Results.Json(new { ok = sent }, statusCode: status);
 }
 
 static MimeMessage Mail(string mailbox, string firstName, string lastName, string email, string phone, string message)
@@ -142,28 +151,36 @@ static string OneLine(string? input) => (input ?? "").Replace("\r", "").Replace(
 /// <summary>The message goes into the body only, so its line breaks stay, as \n. Browsers send \r\n.</summary>
 static string NormalizeMessage(string? input) => (input ?? "").Trim().ReplaceLineEndings("\n");
 
-static bool IsValidEmail(string email) =>
-    Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$");
-
-static bool IsValidPhone(string phone)
-{
-    // Strip common formatting chars, then require 7-15 digits
-    var digits = Regex.Replace(phone, @"[\s\-().+]", "");
-    return Regex.IsMatch(digits, @"^\d{7,15}$");
-}
+/// <summary>Whether the whole value is written as a rule from appsettings.json says. The page's fields carry the same
+/// rule as their pattern, which the browser also matches against the whole value.</summary>
+static bool Follows(string value, string rule) => Regex.IsMatch(value, $"^(?:{rule})$");
 
 public partial class Program { }
 
 static class Limits
 {
     public const int Body = 128 * 1024; // bytes in a whole request, the same as in deploy/Caddyfile
-    public const int Field = 200; // characters in a name, email or phone, the same as in src/pages/Kontakt.jsx
-    public const int Message = 10_000; // characters, the same as in src/pages/Kontakt.jsx
     public const int PerVisitor = 5; // messages
     public static readonly TimeSpan Window = TimeSpan.FromHours(1);
 }
 
 enum Outcome { Sent, Refused, TooMany, Failed }
+
+/// <summary>What the service takes, and the page checks before sending (src/lib/form-rules.ts).</summary>
+public record Rules
+{
+    public required int Field { get; init; } // characters in a name, email or phone
+    public required int Message { get; init; } // characters
+    public required string Email { get; init; } // something, @, something, a dot, something
+    public required string Phone { get; init; } // 7 to 15 digits; spaces, - ( ) . + between them
+}
+
+/// <summary>Where a plain post leads.</summary>
+public record Pages
+{
+    public required string Sent { get; init; }
+    public required string NotSent { get; init; }
+}
 
 public record SmtpOptions
 {

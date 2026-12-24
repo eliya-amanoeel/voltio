@@ -1,0 +1,48 @@
+---
+import ContactForm from '../components/contact-form.astro';
+import Icon from '../components/icon.astro';
+import Page from '../layouts/page.astro';
+import { details, mailHref, telHref } from '../lib/details';
+
+const { weekdays, saturday } = details.hours;
+---
+<Page
+  title="Kontakt — Voltio EL AB"
+  description={`Kontakta Voltio EL AB. Ring ${details.phone}, e-posta ${details.email} eller fyll i kontaktformuläret för offert.`}
+  path="/kontakt"
+>
+  <div class="page-header">
+    <div class="container">
+      <h1>Kontakta <span>Oss</span></h1>
+      <p>Vi finns här för att hjälpa dig med alla dina elbehov.</p>
+    </div>
+  </div>
+
+  <section class="section-white">
+    <div class="container">
+      <div class="contact-info-grid">
+        <div class="contact-card">
+          <div class="contact-card-title"><Icon name="phone" size={16} />Telefon</div>
+          <a href={telHref}>{details.phone}</a>
+          <p class="sub">Akut El Jour 24/7</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-title"><Icon name="mail" size={16} />E-post</div>
+          <a href={mailHref}>{details.email}</a>
+          <p class="sub">Svar inom 24 timmar</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-title"><Icon name="clock" size={16} />Öppettider</div>
+          <span class="contact-hours-primary">Mån - Fre: {weekdays.opens} - {weekdays.closes}</span>
+          <p class="sub">Lördag: {saturday.opens} - {saturday.closes}</p>
+          <p class="sub">Söndag: Akut El Jour</p>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <h2>Kontaktformulär</h2>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+</Page>

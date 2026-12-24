@@ -135,16 +135,16 @@ Pages:
 - [x] The Astro project, with the layout, header, footer, details and icons
 - [x] Home, Tjänster, Om oss and Integritet, each with its own title, description, one canonical link and link preview
       tags
-- [ ] Kontakt, the same way
+- [x] Kontakt, the same way
 - [ ] A 404 page, answered with status 404
 - [ ] The sitemap made by the build, so that no page is forgotten
 - [x] The logo in a size that fits: a 357 KB picture, 1600 px wide, was shown 4rem high; now 1 to 5 KB
 
 Form:
 
-- [ ] The same checks and messages without the libraries. The page follows the form service's rules for email and phone,
-      and a test keeps the two in step, as in solidev
-- [ ] It works without JavaScript: a sent message leads to a thank-you page (`/tack`, not listed in search engines), and
+- [x] The same messages without the libraries, shown when Skicka is pressed. The page follows the form service's rules
+      for email and phone, and a test keeps the two in step, as in solidev
+- [x] It works without JavaScript: a sent message leads to a thank-you page (`/tack`, not listed in search engines), and
       one that was not sent to a message on `/kontakt`. Today both lead to `/kontakt` without a word. This changes
       `form/service/` and its tests
 
@@ -152,15 +152,15 @@ Accessibility:
 
 - [x] The popup as a real dialog: closes with Escape, keeps keyboard focus inside and is announced
 - [x] The menu button says whether the menu is open
-- [ ] Contrast, shown to Eliya before it is built. WCAG AA asks for 4.5, or 3 for large text. White on the amber button
+- [x] Contrast, approved by Eliya 2026-12-24. WCAG AA asks for 4.5, or 3 for large text. White on the amber button
       has 2.15 and on the blue button 3.12; the blue words in the headings have 2.74 on the light blue band. Dark text
       on the same amber has 8.26
 
 Tests and server:
 
-- [ ] Page tests with Playwright in Chromium, WebKit and Firefox, desktop and phone, run by `tests.yml`: accessibility
-      (axe), broken links, requests to other domains, cookies, sideways scrolling, titles and canonical links, the form,
-      the popup and the menu
+- [x] Page tests with Playwright in Chromium, WebKit and Firefox, desktop and phone: accessibility (axe) and the form
+- [ ] The rest of them: broken links, requests to other domains, cookies, sideways scrolling, titles and canonical links,
+      the popup and the menu; and `tests.yml` runs them
 - [ ] `deploy/Caddyfile`: addresses without a slash, the 404 page, a year's cache for Astro's files (`/_astro/`), and the
       `Content-Security-Policy`, which the page tests load every page under
 - [ ] `README.md`, `deploy/README.md`, `CLAUDE.md` and `dependabot.yml` (the React group goes) brought in line
