@@ -133,8 +133,9 @@ Pages:
 
 - [x] Screenshots of every page as it is now, desktop and phone, to compare with
 - [x] The Astro project, with the layout, header, footer, details and icons
-- [ ] The pages: home, Tjänster, Om oss, Kontakt and Integritet, each with its own title, description, one canonical
-      link and link preview tags
+- [x] Home, Tjänster, Om oss and Integritet, each with its own title, description, one canonical link and link preview
+      tags
+- [ ] Kontakt, the same way
 - [ ] A 404 page, answered with status 404
 - [ ] The sitemap made by the build, so that no page is forgotten
 - [x] The logo in a size that fits: a 357 KB picture, 1600 px wide, was shown 4rem high; now 1 to 5 KB
@@ -149,7 +150,7 @@ Form:
 
 Accessibility:
 
-- [ ] The popup as a real dialog: closes with Escape, keeps keyboard focus inside and is announced
+- [x] The popup as a real dialog: closes with Escape, keeps keyboard focus inside and is announced
 - [x] The menu button says whether the menu is open
 - [ ] Contrast, shown to Eliya before it is built. WCAG AA asks for 4.5, or 3 for large text. White on the amber button
       has 2.15 and on the blue button 3.12; the blue words in the headings have 2.74 on the light blue band. Dark text

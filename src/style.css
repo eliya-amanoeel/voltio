@@ -204,6 +204,7 @@ ul  { list-style: none; }
   margin-bottom: 2rem;
 }
 .hero-split-text .hero-cta { justify-content: center; }
+.hero-cta .btn { gap: .5rem; }
 .hero-cta {
   display: flex;
   justify-content: center;
@@ -300,7 +301,7 @@ ul  { list-style: none; }
 .service-card-head svg { color: var(--blue-500); flex-shrink: 0; }
 .service-card--urgent { border-left: 3px solid var(--amber-500); }
 .service-card--urgent .service-card-head svg { color: var(--amber-500); }
-.service-card-head h3 {
+.service-card-head h2 {
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--gray-900);
@@ -320,31 +321,27 @@ ul  { list-style: none; }
 .service-feature svg  { color: var(--blue-500); flex-shrink: 0; }
 .service-feature span { color: var(--gray-600); font-size: .875rem; }
 
-/* expandable details — modal */
-.modal-overlay {
-  position: fixed;
-  inset: 0;
+/* "Läs mer": the popup */
+.modal {
+  width: calc(100% - 2rem);
+  max-width: 540px;
+  max-height: 90vh;
+  margin: auto;
+  border: none;
+  border-radius: var(--radius);
+  background: var(--white);
+  overflow-y: auto;
+}
+.modal[open] { animation: modal-scale .2s ease; }
+.modal::backdrop {
   background: rgba(0, 0, 0, .45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 1rem;
   animation: modal-fade .2s ease;
 }
+html:has(.modal[open]) { overflow: hidden; }
 @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
 
-.modal-card {
-  background: var(--white);
-  border-radius: var(--radius);
-  padding: 2rem;
-  max-width: 540px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  position: relative;
-  animation: modal-scale .2s ease;
-}
+.modal-card { position: relative; padding: 2rem; }
+.modal-card .service-features { margin-bottom: 1.25rem; }
 @keyframes modal-scale {
   from { opacity: 0; transform: scale(.96); }
   to   { opacity: 1; transform: scale(1);   }
@@ -403,6 +400,12 @@ ul  { list-style: none; }
 }
 .service-read-more:hover { color: var(--blue-600); }
 
+/* "Läs mer" where the popup is not used: the text opens in the card. */
+.service-more { display: flex; flex-direction: column; margin-top: .875rem; }
+.service-more .service-read-more { display: flex; justify-content: flex-end; margin-top: 0; list-style: none; }
+.service-more .service-read-more::-webkit-details-marker { display: none; }
+.service-more .modal-details { margin-top: .875rem; }
+
 /* ── Om oss page ───────────────────────────────── */
 .about-grid {
   display: grid;
@@ -454,7 +457,8 @@ ul  { list-style: none; }
   color: var(--gray-400);
   font-size: .875rem;
 }
-.about-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.about-img-wrap picture { width: 100%; }
+.about-img-wrap img { width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; }
 
 .why-section h2 {
   font-size: clamp(1.875rem,4vw,2.25rem);

@@ -1,0 +1,54 @@
+---
+import { Picture } from 'astro:assets';
+import house from '../assets/house.jpg';
+import Icon from '../components/icon.astro';
+import Page from '../layouts/page.astro';
+import { details, telHref } from '../lib/details';
+import { services } from '../lib/services';
+---
+<Page
+  title="Voltio EL AB — Elektriker i Södertälje &amp; Stockholm"
+  description="Auktoriserad elektriker i Södertälje och Stockholm. Akut el jour 24/7, nyinstallation, renovering och smarta hemlösningar. Ring 073-913 36 13."
+  path="/"
+>
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-split">
+        <div class="hero-split-text">
+          <h1>Välkommen till <span>Voltio EL AB</span>, din eltjänstexpert i Södertälje &amp; Stockholm</h1>
+          <p>Din trygga och erfarna elektriker. Med över 10 års erfarenhet erbjuder vi professionella elinstallationer och moderna tekniska lösningar för både privatpersoner och företag.</p>
+          <div class="hero-cta">
+            <a href={telHref} class="btn btn-blue"><Icon name="phone" size={18} />{details.phone}</a>
+            <a href="/kontakt" class="btn btn-outline">Begär offert</a>
+          </div>
+          <div class="hero-icons">
+            <div class="hero-icon-item"><Icon name="shield" size={32} /><p>Certifierade Elektriker</p></div>
+            <div class="hero-icon-item"><Icon name="clock" size={32} /><p>10+ Års Erfarenhet</p></div>
+            <div class="hero-icon-item"><Icon name="wrench" size={32} /><p>Kvalitet &amp; Säkerhet</p></div>
+          </div>
+        </div>
+        <div class="about-img-wrap">
+          <Picture src={house} alt="Ett modernt hus i skymningen, med belysning inomhus, på fasaden och längs gången"
+            formats={['webp']} widths={[400, 700, 1000, 1200]} sizes="(min-width: 900px) 45vw, 95vw" loading="eager" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-white">
+    <div class="container">
+      <div class="section-center">
+        <h2>Våra Eltjänster</h2>
+        <p>Vi erbjuder ett komplett utbud av professionella eltjänster för hem och företag i Södertälje och Stockholm.</p>
+      </div>
+      <div class="services-grid">
+        {services.map(({ icon, title, urgent }) => (
+          <a href="/tjanster" class:list={['service-tile', { 'service-tile--urgent': urgent }]}>
+            <Icon name={icon} size={40} />
+            <span>{title}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Page>

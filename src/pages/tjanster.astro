@@ -1,0 +1,86 @@
+---
+import Icon from '../components/icon.astro';
+import Page from '../layouts/page.astro';
+import { services } from '../lib/services';
+---
+<Page
+  title="Eltjänster — Voltio EL AB"
+  description="Professionella eltjänster för privatpersoner och företag. Akut el jour 24/7, nyinstallation, felsökning, belysning och smart hem i Södertälje och Stockholm."
+  path="/tjanster"
+>
+  <div class="page-header">
+    <div class="container">
+      <h1>Våra <span>Eltjänster</span></h1>
+      <p>Ett komplett utbud av professionella eltjänster för privatpersoner och företag i Södertälje och Stockholm.</p>
+    </div>
+  </div>
+
+  <section class="section-white">
+    <div class="container">
+      <div class="service-cards-grid">
+        {services.map(({ icon, title, summary, urgent, features, details }) => (
+          <div class:list={['service-card', { 'service-card--urgent': urgent }]}>
+            <div class="service-card-head">
+              <Icon name={icon} size={32} />
+              <h2>{title}</h2>
+            </div>
+            <p class="service-card-desc">{summary}</p>
+            <div class="service-features">
+              {features.map((feature) => <div class="service-feature"><Icon name="check" size={16} /><span>{feature}</span></div>)}
+            </div>
+            {/* The text opens in the card. Where the browser can, the script below shows it in the popup instead. */}
+            <details class="service-more">
+              <summary class="service-read-more"><span>Läs mer</span><Icon name="arrow" size={14} weight={2.5} /></summary>
+              <p class="modal-details">{details}</p>
+            </details>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <dialog class="modal" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" aria-label="Stäng"><Icon name="close" size={20} /></button>
+      <div class="modal-head"><h2 id="modal-title"></h2></div>
+      <p class="modal-desc"></p>
+      <div class="service-features"></div>
+      <p class="modal-details"></p>
+    </div>
+  </dialog>
+</Page>
+
+<script>
+  // The popup: the card's own texts in a <dialog>, which keeps the keyboard inside, closes with Escape and gives the
+  // place on the page back by itself. Browsers without it (iPhones before iOS 15.4) open the text in the card.
+  const popup = document.querySelector<HTMLDialogElement>('.modal')!;
+
+  if ('showModal' in popup) {
+    for (const card of document.querySelectorAll('.service-card')) {
+      const more = card.querySelector('.service-more')!;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'service-read-more';
+      button.append(...more.querySelector('summary')!.childNodes);
+      const text = more.querySelector('.modal-details')!.textContent;
+      more.replaceWith(button);
+
+      button.addEventListener('click', () => {
+        const head = popup.querySelector('.modal-head')!;
+        head.querySelector('svg')?.remove();
+        head.prepend(card.querySelector('.service-card-head svg')!.cloneNode(true));
+        head.querySelector('h2')!.textContent = card.querySelector('h2')!.textContent;
+        popup.querySelector('.modal-desc')!.textContent = card.querySelector('.service-card-desc')!.textContent;
+        popup.querySelector('.service-features')!.innerHTML = card.querySelector('.service-features')!.innerHTML;
+        popup.querySelector('.modal-details')!.textContent = text;
+        popup.showModal();
+      });
+    }
+
+    // A click beside the card closes it, as the cross does.
+    popup.addEventListener('click', (event) => {
+      const inside = (event.target as Element).closest('.modal-card');
+      if (!inside || (event.target as Element).closest('.modal-close')) popup.close();
+    });
+  }
+</script>
