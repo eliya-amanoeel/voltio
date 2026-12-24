@@ -4,8 +4,9 @@ import type { Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
-export const root = path.resolve(import.meta.dirname, '..');
-export const distDir = path.join(root, 'dist');
+const siteDir = path.resolve(import.meta.dirname, '..');
+export const root = path.resolve(siteDir, '..'); // the repo
+export const distDir = path.join(siteDir, 'dist');
 
 /** The address of every page the build made: index.html is / and tjanster.html is /tjanster. */
 export function builtPages(): string[] {

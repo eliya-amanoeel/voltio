@@ -6,14 +6,14 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /
+    directory: /site
     schedule:
       interval: weekly
     groups:
       npm:
         update-types: [minor, patch]
     ignore:
-      # As in solidev: Node's types follow the Node version in .nvmrc, which is changed by hand.
+      # As in solidev: Node's types follow the Node version in site/.nvmrc, which is changed by hand.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
       # As in solidev: TypeScript 7 waits until Astro's checker (@astrojs/check) accepts it; 0.9.12 accepts 5 and 6.

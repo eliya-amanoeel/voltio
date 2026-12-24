@@ -34,14 +34,14 @@ is found, run the tests again and report:
 
 - The site is in Swedish. Voltio speaks as "vi", warm and plain.
 - Never invent claims, numbers, customer quotes or promises: they are Voltio's to make. If text is missing, ask.
-- The privacy policy (`src/pages/integritet.astro`) describes what the site really does. Whatever changes what is
+- The privacy policy (`site/src/pages/integritet.astro`) describes what the site really does. Whatever changes what is
   collected, logged, sent or loaded from elsewhere changes the policy too, with its date.
 
 ## Quality
 
 - Meet WCAG 2.2 AA: contrast, keyboard use, alt text, and works well on mobile.
-- Check pages in a headless browser, desktop and mobile, before calling them done. Run `npm test` after a change to the
-  site or the `Caddyfile`, and `dotnet test form/tests` after a change to the form service.
+- Check pages in a headless browser, desktop and mobile, before calling them done. Run `npm test` in `site/` after a
+  change to the site or the `Caddyfile`, and `dotnet test form/tests` after a change to the form service.
 - Report plainly what was checked and what was not.
 
 ## Git and the server

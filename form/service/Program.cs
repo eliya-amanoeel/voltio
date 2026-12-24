@@ -167,7 +167,7 @@ static class Limits
 
 enum Outcome { Sent, Refused, TooMany, Failed }
 
-/// <summary>What the service takes, and the page checks before sending (src/lib/form-rules.ts).</summary>
+/// <summary>What the service takes, and the page checks before sending (site/src/lib/form-rules.ts).</summary>
 public record Rules
 {
     public required int Field { get; init; } // characters in a name, email or phone

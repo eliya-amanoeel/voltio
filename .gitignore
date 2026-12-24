@@ -1,14 +1,14 @@
 # macOS metadata
 .DS_Store
 
-# Node
+# The site (site/)
 node_modules/
 dist/
 .astro/
 test-results/
 playwright-report/
 
-# .NET
+# The form service (form/)
 bin/
 obj/
 form-publish/

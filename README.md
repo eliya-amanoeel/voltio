@@ -16,10 +16,13 @@ The website for [Voltio EL AB](https://voltioel.se), electricians in Södertälj
 ## Structure
 
 ```
-src/        The site: pages, layout, components, styles and images; phone, email and hours in content/details.yaml
-public/     Files served as they are: favicon and robots.txt
-tests/      The page tests
-form/       The service that receives the contact form and sends the email, and its tests
+site/       The website (Astro)
+  src/      Pages, layout, components, styles and images; phone, email and hours in content/details.yaml
+  public/   Files served as they are: favicon and robots.txt
+  tests/    The page tests
+form/       The service that receives the contact form and sends the email
+  service/  The service itself
+  tests/    Its tests
 deploy/     Caddyfile, systemd unit and server setup notes
 .github/    Workflows (tests, build and deploy) and Dependabot's settings
 CLAUDE.md   Working rules for Claude in this repo
@@ -28,17 +31,17 @@ plan.md     Open work: what voltio can borrow from solidev
 
 ## Getting started
 
-Requires Node 24 (see `.nvmrc`).
+The site needs Node 24 (see `site/.nvmrc`). Run these in `site/`:
 
 | Command | What it does |
 |---|---|
 | `npm ci` | Installs the dependencies |
 | `npm run dev` | Starts the dev server |
-| `npm run build` | Builds for production, to `dist/` |
+| `npm run build` | Builds for production, to `site/dist/` |
 | `npm run preview` | Previews the production build |
 | `npm test` | Builds the site and runs the page tests, after `npx playwright install` the first time |
 
-The form service needs the .NET 10 SDK:
+The form service needs the .NET 10 SDK. Run these in the root of the repo:
 
 | Command | What it does |
 |---|---|
@@ -66,5 +69,5 @@ Merging changes nothing for visitors until the next deploy.
 
 The source code is licensed under [MIT](LICENSE), © 2026 Eliya Amanoeel.
 
-The license does not cover Voltio EL AB's logo, texts and images (in `src/` and `public/`).
+The license does not cover Voltio EL AB's logo, texts and images (in `site/`).
 They belong to Voltio EL AB and may not be used without permission.

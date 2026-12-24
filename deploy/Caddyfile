@@ -20,7 +20,7 @@
 		X-Frame-Options "SAMEORIGIN"
 		Referrer-Policy "strict-origin-when-cross-origin"
 		# What a page may load: the site's own files and nothing else. The site's tests load every page under this
-		# rule (tests/pages.spec.ts).
+		# rule (site/tests/pages.spec.ts).
 		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'none'; object-src 'none'"
 	}
 
