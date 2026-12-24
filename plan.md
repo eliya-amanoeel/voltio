@@ -1,22 +1,16 @@
 # Voltio: plan
 
-**Status (2026-12-24):** the privacy policy, Dependabot, the safer form service, the move to Astro and the new structure
-are built and tested. Voltio has approved the policy's text (2026-12-24). None of it is deployed yet: it all goes live
-together.
+**Status (2026-12-24):** everything built so far is live since 2026-12-24: the privacy policy, the safer form service,
+the move to Astro and the new structure. The pages, the form through one.com and the count per visitor were checked on
+the live site the same day.
 
 This file holds only what is open. What was found, decided and done before is in its history in git
 (`git log -p plan.md`).
 
-## The deploy
+## After the deploy
 
-- [ ] The old site's picture addresses are not used anywhere else, such as in an email signature or a Google profile:
-      `voltioel.se/LOGO.png` and everything under `/images/` are gone after the deploy
-- [ ] The new `Caddyfile` and Build & Deploy, right after each other: `deploy/README.md`, "Deploying the move to Astro",
-      with its checks
-- [ ] Google Search Console: send in the sitemap again, and ask for `/tjanster` and `/kontakt` to be indexed. The old
-      site told Google that the home page was the real address of both
-- [ ] When the new site has proved itself: the copies in the container's `/root` removed, and that section of
-      `deploy/README.md`
+- [ ] When the new site has proved itself: the copies in the container's `/root` removed, and the section "Deploying the
+      move to Astro" in `deploy/README.md`
 
 ## Any time
 
