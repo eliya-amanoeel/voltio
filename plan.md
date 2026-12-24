@@ -1,8 +1,7 @@
 # Voltio: plan
 
-**Status (2026-12-24):** steps 1 to 3 are built and pushed, the tests pass on GitHub, and Dependabot is on; none of it
-is deployed yet. Step 4, the move to Astro, is built on the branch `astro` (pull request #9) and waits for Eliya to look
-at it before it goes into main. The findings describe voltio as it was before.
+**Status (2026-12-24):** steps 1 to 4 are built, tested and in main, and Dependabot is on. None of it is deployed yet:
+it all goes live together, once Voltio has approved the policy's text. The findings describe voltio as it was before.
 
 What voltio can borrow from the solidev repo, found by comparing the two repos and opening the live voltio pages in a
 browser on 2026-12-24. The infrastructure is already nearly the same: container pattern, systemd protections, deploy
@@ -103,12 +102,10 @@ and the tests of drawings and animations.
 - [x] The differences in the table above, with tests, except the phone number (open decision below). The service is
       now in `form/service/` and its tests in `form/tests/`, as in solidev
 - [x] The tests run on pull requests and before a deploy
-- [ ] The new `Caddyfile` on the container, **before** the deploy (`deploy/README.md`, "Changing the `Caddyfile`
-      later"): without it all visitors share the same 5 messages an hour. If the move to Astro goes live at the same
-      time, follow "Deploying the move to Astro" there instead
-- [ ] Build & Deploy, the checks in `deploy/README.md` step 4, and one real message through the form
+- [ ] The new `Caddyfile` on the container and Build & Deploy, together with step 4: `deploy/README.md`, "Deploying the
+      move to Astro", with its checks and one real message through the form
 
-### 4. The move to Astro (on the branch `astro`)
+### 4. The move to Astro
 
 The five pages move from React to Astro, as solidev. This solves all of finding 1 except the preview image, and
 removes React, the router, Helmet, React Hook Form, Zod and Sonner, so there is less to keep updated.
@@ -117,7 +114,7 @@ removes React, the router, Helmet, React Hook Form, Zod and Sonner, so there is 
 
 - **A move, not a redesign.** The look and the text stay. The only visible changes are the 404 page and
   the ones listed under Accessibility and Form below.
-- **On a branch,** so that main can be deployed at any time.
+- **On a branch** (`astro`, pull request #9), so that main could be deployed at any time.
 - **The project stays in the root of the repo,** with the same `npm run build` to `dist/`, so Build & Deploy needs no
   new paths.
 - **Swedish only,** and the text stays in the pages. solidev's folders of texts per language are not needed here.
@@ -165,11 +162,11 @@ Tests and server:
 - [x] `deploy/Caddyfile`: addresses without a slash, the 404 page, a year's cache for Astro's files (`/_astro/`), and the
       `Content-Security-Policy`, which the page tests load every page under
 - [x] `README.md`, `deploy/README.md`, `CLAUDE.md` and `dependabot.yml` (the React group goes) brought in line
-- [ ] Dependabot's pull requests #1 to #4 closed once the branch is in main, since they update packages that are gone
+- [x] Dependabot's pull requests #1 to #4 closed, since they update packages that are gone
 
 Eliya looks at it:
 
-- [ ] Old and new screenshots side by side, and the site in a local preview, before the branch goes into main
+- [x] The site in a local preview, on Eliya's own phone (2026-12-24), before the branch went into main
 
 **When it is deployed:** the new `Caddyfile` and the new site belong together. The old one with the new site shows the
 home page at every other address, and the new one with the old site answers 404 there. So they go in right after each
@@ -182,9 +179,6 @@ other, and the order and how to go back are written in `deploy/README.md` first.
 
 ## Open decisions
 
-- **Deploy steps 1 to 3 before the move?** They are ready on main: the privacy policy, the font and the safer form
-  would not have to wait for Astro. The policy's text must be approved first. It has to be done before the branch goes
-  into main: after that, a deploy takes the move with it.
 - **How long** does Voltio keep enquiries that do not lead to a job? The policy now says 12 months, as solidev's,
   but this is Voltio's own promise to make.
 - **Phone number:** the page requires it, the service does not. Left as it was; solidev has it optional in both.
