@@ -1,8 +1,8 @@
 # Voltio: plan
 
 **Status (2026-12-24):** steps 1 to 3 are built and pushed, the tests pass on GitHub, and Dependabot is on; none of it
-is deployed yet. Step 4, the move to Astro, is built on the branch `astro` and waits for Eliya to look at it before it
-goes into main. The findings describe voltio as it was before.
+is deployed yet. Step 4, the move to Astro, is built on the branch `astro` (pull request #9) and waits for Eliya to look
+at it before it goes into main. The findings describe voltio as it was before.
 
 What voltio can borrow from the solidev repo, found by comparing the two repos and opening the live voltio pages in a
 browser on 2026-12-24. The infrastructure is already nearly the same: container pattern, systemd protections, deploy
@@ -115,18 +115,18 @@ removes React, the router, Helmet, React Hook Form, Zod and Sonner, so there is 
 
 **How**
 
-- **A move, not a redesign.** The look and the text stay. The only visible changes are the ones listed under
-  Accessibility and Form below.
+- **A move, not a redesign.** The look and the text stay. The only visible changes are the 404 page and
+  the ones listed under Accessibility and Form below.
 - **On a branch,** so that main can be deployed at any time.
 - **The project stays in the root of the repo,** with the same `npm run build` to `dist/`, so Build & Deploy needs no
   new paths.
 - **Swedish only,** and the text stays in the pages. solidev's folders of texts per language are not needed here.
 - **One home per fact:** phone, email, company number and opening hours in one file, as solidev's `details.yaml`. Each
-  icon once: the pages, header and footer draw 36 today, many of them the same.
+  icon once: the pages, header and footer drew 36 before, many of them the same.
 - **Same addresses,** without a slash at the end (`/tjanster`), since Google knows them. solidev ends its addresses
   with a slash; this is a deliberate difference. An address with a slash is redirected to the one without.
 - **JavaScript only where it is needed:** the "Läs mer" popup and the contact form. The phone menu does without.
-- **Older iPhones** (iOS 14 to 16.3) keep working, as `vite.config.js` sees to today.
+- **Older iPhones** (iOS 14 to 16.3) keep working, as `astro.config.mjs` sees to.
 
 **Steps**
 
@@ -146,8 +146,8 @@ Form:
 - [x] The same messages without the libraries, shown when Skicka is pressed. The page follows the form service's rules
       for email and phone, and a test keeps the two in step, as in solidev
 - [x] It works without JavaScript: a sent message leads to a thank-you page (`/tack`, not listed in search engines), and
-      one that was not sent to a message on `/kontakt`. Today both lead to `/kontakt` without a word. This changes
-      `form/service/` and its tests
+      one that was not sent to a message on `/kontakt`. Before, both led to `/kontakt` without a word. This
+      changed `form/service/` and its tests
 
 Accessibility:
 
@@ -183,7 +183,8 @@ other, and the order and how to go back are written in `deploy/README.md` first.
 ## Open decisions
 
 - **Deploy steps 1 to 3 before the move?** They are ready on main: the privacy policy, the font and the safer form
-  would not have to wait for Astro. The policy's text must be approved first.
+  would not have to wait for Astro. The policy's text must be approved first. It has to be done before the branch goes
+  into main: after that, a deploy takes the move with it.
 - **How long** does Voltio keep enquiries that do not lead to a job? The policy now says 12 months, as solidev's,
   but this is Voltio's own promise to make.
 - **Phone number:** the page requires it, the service does not. Left as it was; solidev has it optional in both.

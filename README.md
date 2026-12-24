@@ -53,8 +53,8 @@ The SMTP password lives only on the server, never in the repo or on GitHub.
 See [`deploy/README.md`](deploy/README.md).
 
 Every pull request and every push to main is tested: the pages in three browsers, at desktop and
-phone width, and the form service. Dependabot opens pull requests for new versions once a week. Merging changes
-nothing for visitors until the next deploy.
+phone width, and the form service. Dependabot opens pull requests for new versions once a week.
+Merging changes nothing for visitors until the next deploy.
 
 ## Contact
 
