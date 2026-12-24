@@ -44,15 +44,17 @@ jobs:
           path: form-publish/
           retention-days: 7
 
+  # Only copies files and restarts the form service. The build is unpacked in the runner's temporary folder, which is
+  # emptied for every job: in the usual work folder, files from earlier builds stay and are copied again.
   deploy-linux:
     needs: build
     runs-on: [self-hosted, linux]
     steps:
       - uses: actions/download-artifact@v8
         with:
-          path: build
-      - run: rsync -a --delete build/site/ /var/www/voltio/
-      - run: rsync -a --delete build/form/ /opt/voltio-form/
+          path: ${{ runner.temp }}/build
+      - run: rsync -a --delete "$RUNNER_TEMP/build/site/" /var/www/voltio/
+      - run: rsync -a --delete "$RUNNER_TEMP/build/form/" /opt/voltio-form/
       - run: sudo /usr/bin/systemctl restart voltio-form
       - name: Check the form service answers
         run: |
