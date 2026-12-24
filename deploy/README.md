@@ -157,7 +157,8 @@ To go back to the site as it was:
 ssh root@CONTAINER_IP 'rsync -a --delete /root/voltio-site.old/ /var/www/voltio/ && rsync -a --delete /root/voltio-form.old/ /opt/voltio-form/ && systemctl restart voltio-form && cp /root/Caddyfile.old /etc/caddy/Caddyfile && systemctl reload caddy'
 ```
 
-When the new site has proved itself, remove the copies in `/root` and this section.
+When the new site has proved itself, remove the copies in `/root`, the runner's old `build` and `site` folders in
+`/home/runner/actions-runner/_work/voltio/voltio/`, and this section.
 
 ## Changing `voltio-form.service` later (container, as root)
 
