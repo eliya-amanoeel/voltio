@@ -1,0 +1,18 @@
+---
+// The footer: phone, email and company number, and the link to the privacy policy.
+import { details, mailHref, telHref } from '../lib/details';
+import Icon from './icon.astro';
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-row">
+        <div class="footer-contact-item"><Icon name="phone" size={16} /><a href={telHref}>{details.phone}</a></div>
+        <div class="footer-contact-item"><Icon name="mail" size={16} /><a href={mailHref}>{details.email}</a></div>
+        <div class="footer-contact-item"><Icon name="company" size={16} /><span>Org.nr: {details.orgNumber}</span></div>
+      </div>
+      <hr class="footer-sep" />
+      <p class="footer-copy">© 2026 {details.company}. Alla rättigheter förbehållna. <a href="/integritet">Integritetspolicy</a></p>
+    </div>
+  </div>
+</footer>

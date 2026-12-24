@@ -1,4 +1,4 @@
-/* Served from this site, not from Google, so visitors' IP addresses stay here (see src/pages/Integritet.jsx). */
+/* Served from this site, not from Google, so visitors' IP addresses stay here (see src/pages/integritet.astro). */
 @import '@fontsource-variable/space-grotesk';
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -91,9 +91,9 @@ ul  { list-style: none; }
   transition: width .3s;
 }
 .nav-links a:hover,
-.nav-links a.active          { color: var(--blue-500); }
+.nav-links a[aria-current]     { color: var(--blue-500); }
 .nav-links a:hover::after,
-.nav-links a.active::after   { width: 100%; }
+.nav-links a[aria-current]::after {  width: 100%; }
 
 .nav-cta {
   margin-left: auto;
@@ -103,24 +103,32 @@ ul  { list-style: none; }
   flex-shrink: 0;
 }
 
-.nav-toggle {
+/* The phone's menu: the button, and the menu it opens under the header. */
+.nav-toggle summary {
   display: flex;
   align-items: center;
-  background: none;
-  border: none;
+  list-style: none;
   cursor: pointer;
   color: var(--gray-200);
   padding: 4px;
 }
+.nav-toggle summary::-webkit-details-marker { display: none; }
+.nav-toggle .when-open,
+.nav-toggle[open] .when-closed { display: none; }
+.nav-toggle[open] .when-open { display: block; }
 @media (min-width:768px) { .nav-toggle { display: none; } }
 
 .mobile-menu {
-  display: none;
+  position: absolute;
+  inset: 100% 0 auto;
+  display: flex;
   flex-direction: column;
   gap: 1rem;
   padding-bottom: 1rem;
+  background: var(--gray-900);
+  box-shadow: var(--shadow-md);
 }
-.mobile-menu.open { display: flex; }
+.mobile-menu .btn { gap: .5rem; margin-top: .5rem; }
 
 .mobile-menu a {
   color: var(--gray-300);
@@ -130,7 +138,7 @@ ul  { list-style: none; }
   transition: color .2s, border-color .2s;
 }
 .mobile-menu a:hover,
-.mobile-menu a.active {
+.mobile-menu a[aria-current] {
   color: var(--blue-500);
   border-left-color: var(--blue-500);
 }

@@ -1,7 +1,7 @@
 # Voltio: plan
 
 **Status (2026-12-24):** steps 1 to 3 are built and pushed, the tests pass on GitHub, and Dependabot is on; none of it
-is deployed yet. Step 4, the move to Astro, is written as a proposal and waits for Eliya's go. The findings describe
+is deployed yet. Step 4, the move to Astro, has Eliya's go and is under way on the branch `astro`. The findings describe
 voltio as it was before.
 
 What voltio can borrow from the solidev repo, found by comparing the two repos and opening the live voltio pages in a
@@ -107,7 +107,7 @@ and the tests of drawings and animations.
       later"): without it all visitors share the same 5 messages an hour
 - [ ] Build & Deploy, the checks in `deploy/README.md` step 4, and one real message through the form
 
-### 4. The move to Astro (proposal, waits for Eliya's go)
+### 4. The move to Astro (on the branch `astro`)
 
 The five pages move from React to Astro, as solidev. This solves all of finding 1 except the preview image, and
 removes React, the router, Helmet, React Hook Form, Zod and Sonner, so there is less to keep updated.
@@ -124,20 +124,20 @@ removes React, the router, Helmet, React Hook Form, Zod and Sonner, so there is 
   icon once: the pages, header and footer draw 36 today, many of them the same.
 - **Same addresses,** without a slash at the end (`/tjanster`), since Google knows them. solidev ends its addresses
   with a slash; this is a deliberate difference. An address with a slash is redirected to the one without.
-- **JavaScript only where it is needed:** the phone menu, the "Läs mer" popup and the contact form.
+- **JavaScript only where it is needed:** the "Läs mer" popup and the contact form. The phone menu does without.
 - **Older iPhones** (iOS 14 to 16.3) keep working, as `vite.config.js` sees to today.
 
 **Steps**
 
 Pages:
 
-- [ ] Screenshots of every page as it is now, desktop and phone, to compare with
-- [ ] The Astro project, with the layout, header, footer, details and icons
+- [x] Screenshots of every page as it is now, desktop and phone, to compare with
+- [x] The Astro project, with the layout, header, footer, details and icons
 - [ ] The pages: home, Tjänster, Om oss, Kontakt and Integritet, each with its own title, description, one canonical
       link and link preview tags
 - [ ] A 404 page, answered with status 404
 - [ ] The sitemap made by the build, so that no page is forgotten
-- [ ] The logo in a size that fits: today a 357 KB picture, 1600 px wide, is shown 4rem high
+- [x] The logo in a size that fits: a 357 KB picture, 1600 px wide, was shown 4rem high; now 1 to 5 KB
 
 Form:
 
@@ -150,7 +150,7 @@ Form:
 Accessibility:
 
 - [ ] The popup as a real dialog: closes with Escape, keeps keyboard focus inside and is announced
-- [ ] The menu button says whether the menu is open
+- [x] The menu button says whether the menu is open
 - [ ] Contrast, shown to Eliya before it is built. WCAG AA asks for 4.5, or 3 for large text. White on the amber button
       has 2.15 and on the blue button 3.12; the blue words in the headings have 2.74 on the light blue band. Dark text
       on the same amber has 8.26
@@ -180,7 +180,6 @@ other, and the order and how to go back are written in `deploy/README.md` first.
 
 ## Open decisions
 
-- **Astro:** a go for step 4 as written above?
 - **Deploy steps 1 to 3 before the move?** They are ready on main: the privacy policy, the font and the safer form
   would not have to wait for Astro. The policy's text must be approved first.
 - **How long** does Voltio keep enquiries that do not lead to a job? The policy now says 12 months, as solidev's,
