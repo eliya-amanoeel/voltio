@@ -1,8 +1,8 @@
 # Voltio: plan
 
 **Status (2026-12-24):** steps 1 to 3 are built and pushed, the tests pass on GitHub, and Dependabot is on; none of it
-is deployed yet. Step 4, the move to Astro, has Eliya's go and is under way on the branch `astro`. The findings describe
-voltio as it was before.
+is deployed yet. Step 4, the move to Astro, is built on the branch `astro` and waits for Eliya to look at it before it
+goes into main. The findings describe voltio as it was before.
 
 What voltio can borrow from the solidev repo, found by comparing the two repos and opening the live voltio pages in a
 browser on 2026-12-24. The infrastructure is already nearly the same: container pattern, systemd protections, deploy
@@ -95,7 +95,7 @@ and the tests of drawings and animations.
 - [x] A build check on pull requests (`tests.yml`), only on GitHub's own machines, since the repo is public
 - [x] Alerts and security updates switched on in the repo's settings on GitHub
 - [x] The 4 vulnerable packages updated
-- [ ] MailKit 5 (pull request #6 fails until `Program.cs` sends the way solidev's does), and the `Pkcs` package and its
+- [ ] MailKit 5 (pull request #8 fails until `Program.cs` sends the way solidev's does), and the `Pkcs` package and its
       line in `dependabot.yml` removed with it
 
 ### 3. Form service
@@ -104,7 +104,8 @@ and the tests of drawings and animations.
       now in `form/service/` and its tests in `form/tests/`, as in solidev
 - [x] The tests run on pull requests and before a deploy
 - [ ] The new `Caddyfile` on the container, **before** the deploy (`deploy/README.md`, "Changing the `Caddyfile`
-      later"): without it all visitors share the same 5 messages an hour
+      later"): without it all visitors share the same 5 messages an hour. If the move to Astro goes live at the same
+      time, follow "Deploying the move to Astro" there instead
 - [ ] Build & Deploy, the checks in `deploy/README.md` step 4, and one real message through the form
 
 ### 4. The move to Astro (on the branch `astro`)
@@ -136,8 +137,8 @@ Pages:
 - [x] Home, Tjänster, Om oss and Integritet, each with its own title, description, one canonical link and link preview
       tags
 - [x] Kontakt, the same way
-- [ ] A 404 page, answered with status 404
-- [ ] The sitemap made by the build, so that no page is forgotten
+- [x] A 404 page, answered with status 404
+- [x] The sitemap made by the build, so that no page is forgotten
 - [x] The logo in a size that fits: a 357 KB picture, 1600 px wide, was shown 4rem high; now 1 to 5 KB
 
 Form:
@@ -159,12 +160,12 @@ Accessibility:
 Tests and server:
 
 - [x] Page tests with Playwright in Chromium, WebKit and Firefox, desktop and phone: accessibility (axe) and the form
-- [ ] The rest of them: broken links, requests to other domains, cookies, sideways scrolling, titles and canonical links,
+- [x] The rest of them: broken links, requests to other domains, cookies, sideways scrolling, titles and canonical links,
       the popup and the menu; and `tests.yml` runs them
-- [ ] `deploy/Caddyfile`: addresses without a slash, the 404 page, a year's cache for Astro's files (`/_astro/`), and the
+- [x] `deploy/Caddyfile`: addresses without a slash, the 404 page, a year's cache for Astro's files (`/_astro/`), and the
       `Content-Security-Policy`, which the page tests load every page under
-- [ ] `README.md`, `deploy/README.md`, `CLAUDE.md` and `dependabot.yml` (the React group goes) brought in line
-- [ ] Dependabot's pull requests #1 to #4 closed, since they update packages that are gone
+- [x] `README.md`, `deploy/README.md`, `CLAUDE.md` and `dependabot.yml` (the React group goes) brought in line
+- [ ] Dependabot's pull requests #1 to #4 closed once the branch is in main, since they update packages that are gone
 
 Eliya looks at it:
 

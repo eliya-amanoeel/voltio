@@ -4,16 +4,16 @@ import latinFont from '@fontsource-variable/space-grotesk/files/space-grotesk-la
 import Footer from '../components/footer.astro';
 import Header from '../components/header.astro';
 import { details, phoneNumber } from '../lib/details';
+import { listed } from '../lib/listed';
 import '../style.css';
 
 interface Props {
   title: string;
   description: string;
   path: string; // the page's own address, without a slash at the end
-  listed?: boolean; // whether search engines may list it
 }
 
-const { title, description, path, listed = true } = Astro.props;
+const { title, description, path } = Astro.props;
 const address = new URL(path, Astro.site).href;
 
 const { hours } = details;
@@ -49,11 +49,11 @@ const business = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {listed ? <link rel="canonical" href={address} /> : <meta name="robots" content="noindex" />}
+    {listed(path) ? <link rel="canonical" href={address} /> : <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={details.company} />
     <meta property="og:locale" content="sv_SE" />
-    <meta property="og:url" content={address} />
+    {listed(path) && <meta property="og:url" content={address} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <link rel="icon" href="/favicon.png" type="image/png" />

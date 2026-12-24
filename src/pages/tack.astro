@@ -1,13 +1,11 @@
 ---
-// Where the contact form leads when the message was sent. It comes only after a message, so search engines are asked
-// not to list it.
+// Where the contact form leads when the message was sent. Search engines are asked not to list it (lib/listed.ts).
 import Page from '../layouts/page.astro';
 ---
 <Page
   title="Tack — Voltio EL AB"
   description="Ditt meddelande till Voltio EL AB har skickats."
   path="/tack"
-  listed={false}
 >
   <div class="page-header">
     <div class="container">

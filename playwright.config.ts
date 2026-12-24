@@ -8,11 +8,18 @@ const port = 4339;
 const desktop = { viewport: { width: 1440, height: 900 } };
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, deviceScaleFactor: 3 };
 
+// Runs once, in a project of its own below.
+const testIgnore = 'files.spec.ts';
+
 // Firefox cannot emulate a phone (isMobile), so its phone run is the phone's width and touch.
-const projects: PlaywrightTestConfig['projects'] = (['chromium', 'webkit', 'firefox'] as const).flatMap(
+const browserProjects: PlaywrightTestConfig['projects'] = (['chromium', 'webkit', 'firefox'] as const).flatMap(
   (browserName) => [
-    { name: `${browserName}-desktop`, use: { browserName, ...desktop } },
-    { name: `${browserName}-phone`, use: { browserName, ...phone, isMobile: browserName !== 'firefox' } },
+    { name: `${browserName}-desktop`, testIgnore, use: { browserName, ...desktop } },
+    {
+      name: `${browserName}-phone`,
+      testIgnore,
+      use: { browserName, ...phone, isMobile: browserName !== 'firefox' },
+    },
   ],
 );
 
@@ -34,5 +41,9 @@ export default defineConfig({
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: false,
   },
-  projects,
+  projects: [
+    // Checks on the built files, which need no browser.
+    { name: 'files', testMatch: 'files.spec.ts' },
+    ...browserProjects,
+  ],
 });

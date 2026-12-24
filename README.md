@@ -6,8 +6,8 @@ The website for [Voltio EL AB](https://voltioel.se), electricians in Södertälj
 
 | Part | Technology |
 |---|---|
-| Frontend | React 18, React Router 7, Vite 8 |
-| Forms | React Hook Form and Zod, notifications with Sonner |
+| Site | Astro 7, static pages |
+| Tests | Playwright and axe for the pages, xUnit for the form service |
 | Contact form | ASP.NET Core 10 (minimal API) with MailKit |
 | Email | SMTP via one.com |
 | Hosting | Caddy and systemd in a Linux container on Proxmox |
@@ -16,8 +16,9 @@ The website for [Voltio EL AB](https://voltioel.se), electricians in Södertälj
 ## Structure
 
 ```
-src/        The React app: pages and components (its index.html, style.css and vite.config.js are in the root)
-public/     Static files: images, favicon, robots.txt, sitemap.xml
+src/        The site: pages, layout, components, styles and images; phone, email and hours in content/details.yaml
+public/     Files served as they are: favicon and robots.txt
+tests/      The page tests
 form/       The service that receives the contact form and sends the email, and its tests
 deploy/     Caddyfile, systemd unit and server setup notes
 .github/    Workflows (tests, build and deploy) and Dependabot's settings
@@ -35,6 +36,7 @@ Requires Node 24 (see `.nvmrc`).
 | `npm run dev` | Starts the dev server |
 | `npm run build` | Builds for production, to `dist/` |
 | `npm run preview` | Previews the production build |
+| `npm test` | Builds the site and runs the page tests, after `npx playwright install` the first time |
 
 The form service needs the .NET 10 SDK:
 
@@ -50,8 +52,8 @@ runs the tests, builds the site and the form service on GitHub, then copies them
 The SMTP password lives only on the server, never in the repo or on GitHub.
 See [`deploy/README.md`](deploy/README.md).
 
-Every pull request and every push to main is tested: the site must build and the form service's
-tests must pass. Dependabot opens pull requests for new versions once a week. Merging changes
+Every pull request and every push to main is tested: the pages in three browsers, at desktop and
+phone width, and the form service. Dependabot opens pull requests for new versions once a week. Merging changes
 nothing for visitors until the next deploy.
 
 ## Contact
@@ -64,5 +66,5 @@ nothing for visitors until the next deploy.
 
 The source code is licensed under [MIT](LICENSE), © 2026 Eliya Amanoeel.
 
-The license does not cover Voltio EL AB's logo, texts and images (including those in `public/`).
+The license does not cover Voltio EL AB's logo, texts and images (in `src/` and `public/`).
 They belong to Voltio EL AB and may not be used without permission.
