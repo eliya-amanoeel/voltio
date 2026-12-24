@@ -1,8 +1,8 @@
 # Voltio: plan
 
-**Status (2026-12-24):** everything built so far is live since 2026-12-24: the privacy policy, the safer form service,
-the move to Astro and the new structure. The pages, the form through one.com and the count per visitor were checked on
-the live site the same day.
+**Status (2026-12-24):** the new site is live since 2026-12-24, checked the same day: the pages, the form through
+one.com and the count per visitor. Built since then, and waiting for the next deploy: the privacy policy's sentence about
+backups, the optional phone number, the border on "Begär offert" and the picture for shared links.
 
 This file holds only what is open. What was found, decided and done before is in its history in git
 (`git log -p plan.md`).
@@ -14,7 +14,9 @@ This file holds only what is open. What was found, decided and done before is in
 
 ## Any time
 
-- [ ] A data processing agreement (personuppgiftsbiträdesavtal) with Voltio, unless it is Eliya's own company: the form
-      and the visitor log run on Eliya's servers
+- [ ] The visitor statistics forget the shortened IP addresses when the log is deleted (in the homelab repo). Until then
+      they keep them, and the privacy policy's "bara sammanräknad statistik" is not quite true
+- [ ] The data processing agreement (personuppgiftsbiträdesavtal) between Voltio and Solidev AB: drafted. It waits for
+      the statistics, which it describes, then to be read by someone who knows the law, and signed
 - [ ] Dependabot's alerts for `domutils` and `css-what`: both come with Astro's build tool, reach no visitor, and wait
       for an Astro version with a fix. solidev has the same

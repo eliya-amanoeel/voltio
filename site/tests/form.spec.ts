@@ -4,7 +4,7 @@ import { expect, test, type Page, type Request } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { limits, patterns } from '../src/lib/form-rules';
-import { axeViolations, root } from './helpers';
+import { axeViolations, caddyfile, root } from './helpers';
 
 const ENDPOINT = '**/send.ashx';
 const visitor = {
@@ -227,7 +227,6 @@ test.describe('the form service', () => {
   });
 
   test('listens where the Caddyfile sends the form', () => {
-    const caddyfile = readFileSync(path.join(root, 'deploy/Caddyfile'), 'utf8');
-    expect(caddyfile.match(/reverse_proxy (\S+)/)?.[1]).toBe(new URL(settings.Urls).host);
+    expect(caddyfile().match(/reverse_proxy (\S+)/)?.[1]).toBe(new URL(settings.Urls).host);
   });
 });
