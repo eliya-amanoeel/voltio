@@ -2,6 +2,7 @@
 // The text describes what the site really does. Update it, and the date at the bottom, when any of this changes:
 // - the contact form (form/service/Program.cs): mailed through one.com, nothing stored on the server
 // - the visitor log: written by the homelab's edge server (hosts/edge/Caddyfile), shortened IPs, at most 90 days
+// - the nightly backups (homelab, hosts/anu/README.md): 7 daily and 2 weekly copies, so about three weeks more
 // - cookies and third parties: none; fonts and images are served from this site
 import Page from '../layouts/page.astro';
 import { details, mailHref, telHref } from '../lib/details';
@@ -29,7 +30,7 @@ import { details, mailHref, telHref } from '../lib/details';
         <p>Blir det inget uppdrag raderar vi uppgifterna inom 12 månader. Blir det ett uppdrag sparar vi dem så länge vi behöver dem för arbetet och eventuella garantier. Fakturor och annan bokföring sparar vi i minst sju år, eftersom bokföringslagen kräver det.</p>
 
         <h2>Besöksstatistik</h2>
-        <p>Servern för en logg över besöken, till exempel vilken sida som öppnades, när och med vilken webbläsare. I loggen kortas IP-adressen innan den sparas, så att den inte pekar ut just dig. Loggen raderas efter 90 dagar. Därefter finns bara sammanräknad statistik kvar.</p>
+        <p>Servern för en logg över besöken, till exempel vilken sida som öppnades, när och med vilken webbläsare. I loggen kortas IP-adressen innan den sparas, så att den inte pekar ut just dig. Loggen raderas efter 90 dagar. I våra säkerhetskopior kan den finnas kvar i högst fyra veckor till. Därefter finns bara sammanräknad statistik kvar.</p>
 
         <h2>Kakor</h2>
         <p>Hemsidan använder inga kakor och hämtar inget innehåll från andra företag.</p>
