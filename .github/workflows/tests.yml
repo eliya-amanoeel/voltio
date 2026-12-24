@@ -1,0 +1,36 @@
+# The site must build, and the form service's tests must pass. Runs on every push to main and every pull request, and
+# Build & Deploy (deploy-linux.yml) runs it before it builds. Dependabot's pull requests live on branches of their own,
+# so only main's pushes are taken, or they would be tested twice.
+# Only on GitHub's own machines: the repo is public, so a pull request must never reach the self-hosted runner.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  # Page tests come with the move to Astro (plan.md, step 4).
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+
+  form:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet test form/tests --logger GitHubActions

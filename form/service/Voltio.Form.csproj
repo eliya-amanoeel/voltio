@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="MailKit" Version="4.18.0" />
-    <!-- Only here to lift MimeKit's 10.0.0, which has known vulnerabilities. Remove once MailKit brings in 10.0.13 or later. -->
+    <!-- Only here to lift MimeKit's 10.0.0, which has known vulnerabilities. Remove with MailKit 5, which does not bring it in at all. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
   </ItemGroup>
 

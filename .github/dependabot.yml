@@ -1,0 +1,39 @@
+# Dependabot: a pull request for each new version, once a week (homelab ADR 0022, HL-128; solidev's pattern).
+# Small updates (minor and patch) come together, one pull request per kind; a new major version comes on its own, since
+# that is the kind that breaks things. The tests run on every pull request (workflows/tests.yml). Merging is the
+# approval; visitors get it at the next Build & Deploy. Security fixes do not wait for the week, once Dependabot's
+# security updates are switched on in the repo's settings.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # React's two packages must have the same version, so they always move together, also to a new major version.
+      react:
+        patterns: [react, react-dom]
+      npm:
+        update-types: [minor, patch]
+
+  - package-ecosystem: nuget
+    directories:
+      - /form/service
+      - /form/tests
+    schedule:
+      interval: weekly
+    groups:
+      nuget:
+        update-types: [minor, patch]
+    ignore:
+      # Its major version follows .NET's, which is changed by hand; the package is only here for MimeKit's sake
+      # (form/service/Voltio.Form.csproj).
+      - dependency-name: System.Security.Cryptography.Pkcs
+        update-types: ['version-update:semver-major']
+
+  # The workflows name each action by its major version (@v7), so only a new major version brings a pull request, and
+  # there is nothing small to group.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

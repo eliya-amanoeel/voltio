@@ -1,3 +1,5 @@
+import { Link } from 'react-router'
+
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -24,7 +26,7 @@ export default function Footer() {
             </div>
           </div>
           <hr className="footer-sep" />
-          <p className="footer-copy">© 2026 Voltio EL AB. Alla rättigheter förbehållna.</p>
+          <p className="footer-copy">© 2026 Voltio EL AB. Alla rättigheter förbehållna. <Link to="/integritet">Integritetspolicy</Link></p>
         </div>
       </div>
     </footer>

@@ -16,36 +16,43 @@ The website for [Voltio EL AB](https://voltioel.se), electricians in Södertälj
 ## Structure
 
 ```
-src/        The React app: pages and components
+src/        The React app: pages and components (its index.html, style.css and vite.config.js are in the root)
 public/     Static files: images, favicon, robots.txt, sitemap.xml
-form/       The service that receives the contact form and sends the email
+form/       The service that receives the contact form and sends the email, and its tests
 deploy/     Caddyfile, systemd unit and server setup notes
-.github/    Build and deploy workflow
+.github/    Workflows (tests, build and deploy) and Dependabot's settings
+CLAUDE.md   Working rules for Claude in this repo
+plan.md     Open work: what voltio can borrow from solidev
 ```
 
 ## Getting started
 
 Requires Node 24 (see `.nvmrc`).
 
-```bash
-npm install       # install dependencies
-npm run dev       # start the dev server
-npm run build     # build for production (to dist/)
-npm run preview   # preview the production build
-```
+| Command | What it does |
+|---|---|
+| `npm ci` | Installs the dependencies |
+| `npm run dev` | Starts the dev server |
+| `npm run build` | Builds for production, to `dist/` |
+| `npm run preview` | Previews the production build |
 
 The form service needs the .NET 10 SDK:
 
-```bash
-dotnet build form
-```
+| Command | What it does |
+|---|---|
+| `dotnet build form/service` | Builds the service |
+| `dotnet test form/tests` | Runs its tests |
 
 ## Deployment
 
 Deploys are started by hand in GitHub Actions (**Build & Deploy (Proxmox)**). The workflow
-builds the site and the form service on GitHub, then copies them to the server.
+runs the tests, builds the site and the form service on GitHub, then copies them to the server.
 The SMTP password lives only on the server, never in the repo or on GitHub.
 See [`deploy/README.md`](deploy/README.md).
+
+Every pull request and every push to main is tested: the site must build and the form service's
+tests must pass. Dependabot opens pull requests for new versions once a week. Merging changes
+nothing for visitors until the next deploy.
 
 ## Contact
 

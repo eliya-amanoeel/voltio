@@ -1,21 +1,30 @@
+import { Link } from 'react-router'
 import { Helmet } from 'react-helmet-async'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { toast } from 'sonner'
 
-const MAX_MESSAGE_LENGTH = 10000 // same limit as in form/Program.cs
+// Same limits as in form/service/Program.cs
+const MAX_FIELD_LENGTH = 200
+const MAX_MESSAGE_LENGTH = 10000
+
+// The form service gives up on one.com after 15 seconds, so this is only reached when the connection fails.
+const WAIT_AT_MOST = 20_000
+
+const TOO_LONG = `Får vara högst ${MAX_FIELD_LENGTH} tecken`
 
 const schema = z.object({
-  firstName: z.string().min(1, 'Ange förnamn'),
-  lastName:  z.string().min(1, 'Ange efternamn'),
-  email:     z.string().min(1, 'Ange e-postadress').email('Ogiltig e-postadress'),
-  phone: z.string().min(1, 'Ange telefonnummer').refine(v => {
+  firstName: z.string().min(1, 'Ange förnamn').max(MAX_FIELD_LENGTH, TOO_LONG),
+  lastName:  z.string().min(1, 'Ange efternamn').max(MAX_FIELD_LENGTH, TOO_LONG),
+  email:     z.string().min(1, 'Ange e-postadress').email('Ogiltig e-postadress').max(MAX_FIELD_LENGTH, TOO_LONG),
+  phone: z.string().min(1, 'Ange telefonnummer').max(MAX_FIELD_LENGTH, TOO_LONG).refine(v => {
     const digits = v.replace(/[\s\-()+]/g, '')
     return /^\d{7,15}$/.test(digits)
   }, 'Ogiltigt telefonnummer (7–15 siffror)'),
   message: z.string().min(1, 'Skriv ett meddelande')
     .max(MAX_MESSAGE_LENGTH, 'Meddelandet får vara högst 10 000 tecken'),
+  website: z.string(), // the spam trap, see the form below
 })
 
 export default function Kontakt() {
@@ -24,9 +33,12 @@ export default function Kontakt() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm({ resolver: zodResolver(schema), mode: 'onBlur' })
+  } = useForm({ resolver: zodResolver(schema), mode: 'onBlur', defaultValues: { website: '' } })
 
   async function onSubmit(data) {
+    // Not AbortSignal.timeout(), which iPhones before iOS 16 do not have (vite.config.js).
+    const stop = new AbortController()
+    const timer = setTimeout(() => stop.abort(), WAIT_AT_MOST)
     try {
       const res = await fetch('/send.ashx', {
         method: 'POST',
@@ -35,6 +47,7 @@ export default function Kontakt() {
           'Accept': 'application/json',
         },
         body: new URLSearchParams(data),
+        signal: stop.signal,
       })
       const json = await res.json()
       if (json.ok) {
@@ -45,6 +58,8 @@ export default function Kontakt() {
       }
     } catch {
       toast.error('Något gick fel. Försök igen eller kontakta oss direkt på info@voltioel.se')
+    } finally {
+      clearTimeout(timer)
     }
   }
 
@@ -115,6 +130,8 @@ export default function Kontakt() {
           <div className="form-section">
             <h2>Kontaktformulär</h2>
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
+              {/* The spam trap: people never see it, so a message with it filled in is spam. */}
+              <input type="text" autoComplete="off" hidden {...register('website')} />
               <div className="form-row">
                 <div className="form-group">
                   <label htmlFor="firstName">Förnamn</label>
@@ -157,6 +174,7 @@ export default function Kontakt() {
               <button type="submit" className="btn btn-blue btn-full" disabled={isSubmitting}>
                 {isSubmitting ? 'Skickar...' : 'Skicka'}
               </button>
+              <p className="form-privacy">Vi använder uppgifterna för att svara dig. Läs mer i vår <Link to="/integritet">integritetspolicy</Link>.</p>
             </form>
           </div>
 

@@ -1,0 +1,2 @@
+# Text files have the same line endings (LF) on every computer. Git recognises images and fonts by itself.
+* text=auto eol=lf

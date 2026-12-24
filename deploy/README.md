@@ -70,19 +70,50 @@ It won't start until the first workflow run has put the app in `/opt/voltio-form
 
 **Actions → Build & Deploy (Proxmox) → Run workflow.**
 
+Replace `CONTAINER_IP` with the container's LAN address. No comments in the block: the Mac's shell (zsh) would pass
+them on to the commands. What each line should print is in the table below it.
+
 ```bash
-H=http://CONTAINER_IP   # the container's LAN address
-curl -s -o /dev/null -w "home:      %{http_code}\n" $H/                 # 200
-curl -s -o /dev/null -w "unknown:   %{http_code}\n" $H/does-not-exist   # 200 (same as IIS)
-curl -s -o /dev/null -w "form GET:  %{http_code}\n" $H/send.ashx        # 302
-curl -s -H 'Accept: application/json' $H/send.ashx -d firstName=a; echo  # {"ok":false,"error":"validation"}
+H=http://CONTAINER_IP
+curl -s -o /dev/null -w "home:      %{http_code}\n" $H/
+curl -s -o /dev/null -w "unknown:   %{http_code}\n" $H/does-not-exist
+curl -s -o /dev/null -w "form GET:  %{http_code}\n" $H/send.ashx
+curl -s -H 'Accept: application/json' $H/send.ashx -d firstName=a; echo
+head -c 200000 /dev/zero | curl -s -o /dev/null -w "too big:   %{http_code}\n" \
+  -H 'Content-Type: application/x-www-form-urlencoded' --data-binary @- $H/send.ashx
 ```
+
+| Check | Should print |
+|---|---|
+| The home page | `home:      200` |
+| An address that does not exist | `unknown:   200` (same as IIS) |
+| The form's address, opened | `form GET:  302` |
+| An empty message | `{"ok":false}` |
+| Too much | `too big:   413` |
+
+The `{"ok":false}` post counts as one of the 5 messages an hour each visitor may send.
 
 Then send one real message through the form on `http://CONTAINER_IP/kontakt`
 and check it arrives in `info@voltioel.se`, with Reply-To set to the address you
 entered.
 
-Errors go to the journal: `journalctl -u voltio-form -n 50`.
+Errors go to the journal: `journalctl -u voltio-form -n 50`. It holds no names, addresses or messages.
+
+## Changing the `Caddyfile` later (from the Mac, in this repo)
+
+The Caddyfile is copied by hand, so a change to it here reaches the container only this way:
+
+```bash
+ssh root@CONTAINER_IP 'cp /etc/caddy/Caddyfile /root/Caddyfile.old'
+scp deploy/Caddyfile root@CONTAINER_IP:/etc/caddy/Caddyfile
+ssh root@CONTAINER_IP 'caddy validate --config /etc/caddy/Caddyfile && systemctl reload caddy'
+```
+
+Then run the checks in step 4. To go back, copy `/root/Caddyfile.old` over it and reload again.
+
+**The form service counts messages by the address this Caddyfile passes on.** Put a Caddyfile that passes it on in
+place before a form service that counts: without it every visitor looks like `edge`, and all share the same 5 messages
+an hour.
 
 ## Changing `voltio-form.service` later (container, as root)
 
