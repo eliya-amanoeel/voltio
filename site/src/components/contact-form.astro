@@ -6,14 +6,15 @@
 import { details, mailHref } from '../lib/details';
 import { limits, patterns } from '../lib/form-rules';
 
-/** A one-line field: what it is, and what is said under it when it is empty or not written right. */
+/** A one-line field: what it is, and what is said under it when it is empty (`empty`, for a required field) or not
+ *  written right (`wrong`). */
 interface Input {
   name: string;
   label: string;
   placeholder: string;
   type: 'text' | 'email' | 'tel';
   autocomplete: 'given-name' | 'family-name' | 'email' | 'tel';
-  empty: string;
+  empty?: string;
   pattern?: string;
   wrong?: string;
 }
@@ -28,8 +29,8 @@ const rows: Input[][] = [
   [
     { name: 'email', label: 'E-post', placeholder: 'din@epost.se', type: 'email', autocomplete: 'email',
       empty: 'Ange e-postadress', pattern: patterns.email, wrong: 'Ogiltig e-postadress' },
-    { name: 'phone', label: 'Telefon', placeholder: 'Ditt telefonnummer', type: 'tel', autocomplete: 'tel',
-      empty: 'Ange telefonnummer', pattern: patterns.phone, wrong: 'Ogiltigt telefonnummer (7–15 siffror)' },
+    { name: 'phone', label: 'Telefon (valfritt)', placeholder: 'Ditt telefonnummer', type: 'tel',
+      autocomplete: 'tel', pattern: patterns.phone, wrong: 'Ogiltigt telefonnummer (7–15 siffror)' },
   ],
 ];
 const most = new Intl.NumberFormat('sv').format(limits.message);
@@ -43,7 +44,7 @@ const most = new Intl.NumberFormat('sv').format(limits.message);
         <div class="form-group">
           <label for={field.name}>{field.label}</label>
           <input id={field.name} name={field.name} type={field.type} placeholder={field.placeholder}
-            autocomplete={field.autocomplete} required maxlength={limits.field} pattern={field.pattern}
+            autocomplete={field.autocomplete} required={!!field.empty} maxlength={limits.field} pattern={field.pattern}
             aria-describedby={`${field.name}-problem`} data-empty={field.empty} data-wrong={field.wrong} />
           <span class="field-error" id={`${field.name}-problem`} role="alert"></span>
         </div>
@@ -149,7 +150,7 @@ const most = new Intl.NumberFormat('sv').format(limits.message);
   function problemWith(field: Field): string {
     const value = field.value.trim();
     const { empty, wrong, max, tooLong } = field.dataset;
-    if (!value) return empty!;
+    if (!value) return empty ?? ''; // an optional field has nothing to say when it is empty
     if (field.validity.patternMismatch) return wrong!;
     return max && value.length > Number(max) ? tooLong! : '';
   }

@@ -73,7 +73,7 @@ app.MapPost("/send.ashx", async (HttpContext ctx, IMailer mailer, IOptions<SmtpO
         new[] { firstName, lastName, email, phone }.Any(field => field.Length > rule.Field) ? "a field is too long" :
         message.Length > rule.Message ? "the message is too long" :
         !Follows(email, rule.Email) ? "not an email address" :
-        // Phone is optional here; the page asks for it.
+        // The phone number is optional, but one that is given must be one.
         phone.Length > 0 && !Follows(phone, rule.Phone) ? "not a phone number" :
         null;
     if (refused is not null)

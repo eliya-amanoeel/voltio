@@ -18,7 +18,6 @@ const empty = {
   firstName: 'Ange förnamn',
   lastName: 'Ange efternamn',
   email: 'Ange e-postadress',
-  phone: 'Ange telefonnummer',
   message: 'Skriv ett meddelande',
 };
 
@@ -98,6 +97,8 @@ test('says under each field what is missing, goes to the first, and is not sent'
     await expect(field(page, name)).toHaveAttribute('aria-invalid', 'true');
     await expect(field(page, name)).toHaveAccessibleDescription(text);
   }
+  await expect(problem(page, 'phone')).toBeHidden(); // optional
+  await expect(field(page, 'phone')).not.toHaveAttribute('aria-invalid');
   await expect(field(page, 'firstName')).toBeFocused();
   expect(await axeViolations(page)).toEqual([]);
   expect(requests).toHaveLength(0);
@@ -142,6 +143,7 @@ test('sends what the form service takes', async ({ page }) => {
   for (const [name, value] of [
     ['phone', '+46 (0)73 913 36 13'],
     ['phone', '08.123.45.67'],
+    ['phone', ''],
     ['email', 'åsa@example.com'],
     ['message', 'a'.repeat(limits.message)],
   ]) {
