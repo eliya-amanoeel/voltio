@@ -99,7 +99,7 @@ The `{"ok":false}` post counts as one of the 5 messages an hour each visitor may
 
 Then send one real message through the form on `http://CONTAINER_IP/kontakt`
 and check it arrives in `info@voltioel.se`, with Reply-To set to the address you
-entered.
+entered: reply to it, and see that the reply arrives there.
 
 Errors go to the journal: `journalctl -u voltio-form -n 50`. It holds no names, addresses or messages.
 
@@ -138,7 +138,18 @@ container, checked, and goes in as soon as the workflow is done.
    ssh root@CONTAINER_IP 'cp /root/Caddyfile.new /etc/caddy/Caddyfile && systemctl reload caddy'
    ```
 
-3. Run the checks in step 4 above, and send one real message through the form.
+3. Run the checks in step 4 above, but wait with the real message.
+
+4. Check that visitors are counted one by one. This sends six empty messages from the Mac, which mail nothing. The last
+   number should be `429`: the Mac has used up its five for this hour.
+
+   ```bash
+   for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w "%{http_code} " -H 'Accept: application/json' https://voltioel.se/send.ashx -d firstName=a; done; echo
+   ```
+
+   Now send the real message from a phone on mobile data, on `https://voltioel.se/kontakt`. It must be sent and arrive.
+   If it is refused, all visitors are counted as one. The Mac must not be on the phone's hotspot, or the two are the
+   same visitor.
 
 To go back to the site as it was:
 
