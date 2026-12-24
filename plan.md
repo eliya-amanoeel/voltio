@@ -18,4 +18,3 @@ This file holds only what is open. What was found, decided and done before is in
       and the visitor log run on Eliya's servers
 - [ ] Dependabot's alerts for `domutils` and `css-what`: both come with Astro's build tool, reach no visitor, and wait
       for an Astro version with a fix. solidev has the same
-- [ ] A preview image for shared links: the picture has to be made and approved first

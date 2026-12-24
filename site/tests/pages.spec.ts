@@ -1,7 +1,11 @@
 // What every page keeps to.
 import { expect, test } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import config from '../astro.config.mjs';
-import { axeViolations, brokenRules, builtPages, leadsToPage, searchPages, underServerPolicy } from './helpers';
+import {
+  axeViolations, brokenRules, builtPages, distDir, leadsToPage, searchPages, underServerPolicy,
+} from './helpers';
 
 for (const url of builtPages()) {
   test.describe(url, () => {
@@ -42,6 +46,17 @@ for (const url of builtPages()) {
         await expect(canonical).toHaveAttribute('href', address);
         await expect(meta('url')).toHaveAttribute('content', address);
       }
+    });
+
+    test('shows the preview picture when its link is shared', async ({ page }) => {
+      await page.goto(url);
+      const meta = (property: string) => page.locator(`meta[property="og:${property}"]`);
+      const picture = new URL((await meta('image').getAttribute('content'))!);
+      expect(picture.origin).toBe(new URL(config.site!).origin);
+      const png = readFileSync(path.join(distDir, picture.pathname));
+      // A PNG file begins with its width and height, at bytes 16 and 20.
+      await expect(meta('image:width')).toHaveAttribute('content', String(png.readUInt32BE(16)));
+      await expect(meta('image:height')).toHaveAttribute('content', String(png.readUInt32BE(20)));
     });
 
     test('axe finds no WCAG 2.2 AA violations', async ({ page }) => {
