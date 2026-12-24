@@ -1,22 +1,11 @@
 # Voltio: plan
 
-**Status (2026-12-24):** the new site is live since 2026-12-24, with everything built before the visitor statistics.
-Only the privacy policy's new text about the statistics waits for a deploy. Voltio has approved the statistics and the
-text (2026-12-24).
+**Status (2026-12-24):** the new site is live since 2026-12-24, with everything built so far, and nothing waits for a
+deploy. The visitor statistics are switched on, counting from when the privacy policy that describes them went live
+(2026-12-24 21:09). Voltio has approved them, and the data processing agreement with Solidev AB is signed.
 
 This file holds only what is open. What was found, decided and done before is in its history in git
 (`git log -p plan.md`).
-
-## The visitor statistics, in this order
-
-The statistics are made from the visitor log, in the homelab. Until they are switched on, voltioel.se has a log but no
-statistics.
-
-- [ ] The policy (`site/src/pages/integritet.astro`) is deployed, with the date of that day
-- [ ] The data processing agreement (personuppgiftsbiträdesavtal) between Voltio and Solidev AB is read by someone who
-      knows the law, and signed. The draft describes the statistics, and is not in this repo
-- [ ] The statistics are switched on for voltioel.se (in the homelab repo), counting from when the new policy went live
-      and not from the start of the log
 
 ## When the new site has proved itself
 
