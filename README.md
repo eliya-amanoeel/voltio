@@ -26,7 +26,7 @@ form/       The service that receives the contact form and sends the email
 deploy/     Caddyfile, systemd unit and server setup notes
 .github/    Workflows (tests, build and deploy) and Dependabot's settings
 CLAUDE.md   Working rules for Claude in this repo
-plan.md     Open work: what voltio can borrow from solidev
+plan.md     Open work
 ```
 
 ## Getting started
