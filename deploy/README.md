@@ -76,6 +76,8 @@ them on to the commands. What each line should print is in the table below it.
 ```bash
 H=http://CONTAINER_IP
 curl -s -o /dev/null -w "home:      %{http_code}\n" $H/
+curl -s -o /dev/null -w "page:      %{http_code}\n" $H/tjanster
+curl -s -o /dev/null -w "slash:     %{http_code} %{redirect_url}\n" $H/tjanster/
 curl -s -o /dev/null -w "unknown:   %{http_code}\n" $H/does-not-exist
 curl -s -o /dev/null -w "form GET:  %{http_code}\n" $H/send.ashx
 curl -s -H 'Accept: application/json' $H/send.ashx -d firstName=a; echo
@@ -86,7 +88,9 @@ head -c 200000 /dev/zero | curl -s -o /dev/null -w "too big:   %{http_code}\n" \
 | Check | Should print |
 |---|---|
 | The home page | `home:      200` |
-| An address that does not exist | `unknown:   200` (same as IIS) |
+| Another page | `page:      200` |
+| The same with a slash at the end | `slash:     301 http://CONTAINER_IP/tjanster` |
+| An address that does not exist | `unknown:   404` |
 | The form's address, opened | `form GET:  302` |
 | An empty message | `{"ok":false}` |
 | Too much | `too big:   413` |
@@ -111,9 +115,38 @@ ssh root@CONTAINER_IP 'caddy validate --config /etc/caddy/Caddyfile && systemctl
 
 Then run the checks in step 4. To go back, copy `/root/Caddyfile.old` over it and reload again.
 
-**The form service counts messages by the address this Caddyfile passes on.** Put a Caddyfile that passes it on in
-place before a form service that counts: without it every visitor looks like `edge`, and all share the same 5 messages
-an hour.
+**The form service counts messages by the address this Caddyfile passes on.** Without it every visitor looks like
+`edge`, and all share the same 5 messages an hour.
+
+## Deploying the move to Astro (once, from the Mac, in this repo)
+
+The site before the move and the one after it need different Caddyfiles. The old Caddyfile shows the new site's home
+page at every other address, and the new one answers 404 for the old site's pages. So the new Caddyfile waits on the
+container, checked, and goes in as soon as the workflow is done.
+
+1. Keep what runs today, and put the new Caddyfile beside the old:
+
+   ```bash
+   ssh root@CONTAINER_IP 'cp /etc/caddy/Caddyfile /root/Caddyfile.old && cp -a /var/www/voltio /root/voltio-site.old && cp -a /opt/voltio-form /root/voltio-form.old'
+   scp deploy/Caddyfile root@CONTAINER_IP:/root/Caddyfile.new
+   ssh root@CONTAINER_IP 'caddy validate --adapter caddyfile --config /root/Caddyfile.new'
+   ```
+
+2. Run the workflow, and as soon as it is green:
+
+   ```bash
+   ssh root@CONTAINER_IP 'cp /root/Caddyfile.new /etc/caddy/Caddyfile && systemctl reload caddy'
+   ```
+
+3. Run the checks in step 4 above, and send one real message through the form.
+
+To go back to the site as it was:
+
+```bash
+ssh root@CONTAINER_IP 'rsync -a --delete /root/voltio-site.old/ /var/www/voltio/ && rsync -a --delete /root/voltio-form.old/ /opt/voltio-form/ && systemctl restart voltio-form && cp /root/Caddyfile.old /etc/caddy/Caddyfile && systemctl reload caddy'
+```
+
+When the new site has proved itself, remove the copies in `/root` and this section.
 
 ## Changing `voltio-form.service` later (container, as root)
 

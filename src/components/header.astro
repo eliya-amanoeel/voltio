@@ -1,0 +1,44 @@
+---
+// The header stays at the top of the page: logo, menu and the button that calls. On a phone the menu opens under it. It
+// is a <details>, so the browser itself opens it and tells screen readers whether it is open, without JavaScript.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import { details, telHref } from '../lib/details';
+import Icon from './icon.astro';
+
+interface Props {
+  path: string; // the page's own address, which the menu marks
+}
+
+const { path } = Astro.props;
+const menu = [
+  { href: '/', label: 'Hem' },
+  { href: '/tjanster', label: 'Tjänster' },
+  { href: '/om-oss', label: 'Om oss' },
+  { href: '/kontakt', label: 'Kontakt' },
+];
+const at = (href: string) => (href === path ? 'page' : undefined);
+---
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a href="/" class="nav-logo">
+        <Image src={logo} alt={details.company} width={100} densities={[1, 2, 3]} quality={90} loading="eager" />
+      </a>
+      <nav class="nav-links" aria-label="Meny">
+        {menu.map(({ href, label }) => <a href={href} aria-current={at(href)}>{label}</a>)}
+      </nav>
+      <a href={telHref} class="btn btn-amber nav-cta"><Icon name="phone" size={15} />Ring jouren</a>
+      <details class="nav-toggle">
+        <summary aria-label="Meny">
+          <Icon name="menu" size={24} class="when-closed" />
+          <Icon name="close" size={24} class="when-open" />
+        </summary>
+        <nav class="mobile-menu container" aria-label="Meny">
+          {menu.map(({ href, label }) => <a href={href} aria-current={at(href)}>{label}</a>)}
+          <a href={telHref} class="btn btn-amber btn-full"><Icon name="phone" size={16} />Ring jouren — {details.phone}</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

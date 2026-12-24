@@ -1,7 +1,7 @@
 # Voltio: plan
 
-**Status (2026-12-24):** Eliya gave the go for steps 1 to 3; step 4 waits. Steps 1 to 3 are built and
-pushed, the tests pass on GitHub, and Dependabot is on. Not deployed yet. The findings describe voltio as it was before.
+**Status (2026-12-24):** steps 1 to 4 are built, tested and in main, and Dependabot is on. None of it is deployed yet:
+it all goes live together, once Voltio has approved the policy's text. The findings describe voltio as it was before.
 
 What voltio can borrow from the solidev repo, found by comparing the two repos and opening the live voltio pages in a
 browser on 2026-12-24. The infrastructure is already nearly the same: container pattern, systemd protections, deploy
@@ -94,34 +94,91 @@ and the tests of drawings and animations.
 - [x] A build check on pull requests (`tests.yml`), only on GitHub's own machines, since the repo is public
 - [x] Alerts and security updates switched on in the repo's settings on GitHub
 - [x] The 4 vulnerable packages updated
-- [ ] MailKit 5, and the `Pkcs` package and its line in `dependabot.yml` removed with it
+- [ ] MailKit 5 (pull request #8 fails until `Program.cs` sends the way solidev's does), and the `Pkcs` package and its
+      line in `dependabot.yml` removed with it
 
 ### 3. Form service
 
 - [x] The differences in the table above, with tests, except the phone number (open decision below). The service is
       now in `form/service/` and its tests in `form/tests/`, as in solidev
 - [x] The tests run on pull requests and before a deploy
-- [ ] The new `Caddyfile` on the container, **before** the deploy (`deploy/README.md`, "Changing the `Caddyfile`
-      later"): without it all visitors share the same 5 messages an hour
-- [ ] Build & Deploy, the checks in `deploy/README.md` step 4, and one real message through the form
+- [ ] The new `Caddyfile` on the container and Build & Deploy, together with step 4: `deploy/README.md`, "Deploying the
+      move to Astro", with its checks and one real message through the form
 
-### 4. Pages (waits)
+### 4. The move to Astro
 
-- [ ] The site moved from React to Astro, as solidev. This solves all of finding 1 except the preview image, and
-      removes React, the router and the form libraries, so there is less to keep updated
-- [ ] A preview image
-- [ ] Facts and icons in one place
-- [ ] The accessibility findings
-- [ ] Page tests: accessibility, broken links, requests to other domains, cookies and the form
-- [ ] `Content-Security-Policy` in `deploy/Caddyfile`
+The five pages move from React to Astro, as solidev. This solves all of finding 1 except the preview image, and
+removes React, the router, Helmet, React Hook Form, Zod and Sonner, so there is less to keep updated.
+
+**How**
+
+- **A move, not a redesign.** The look and the text stay. The only visible changes are the 404 page and
+  the ones listed under Accessibility and Form below.
+- **On a branch** (`astro`, pull request #9), so that main could be deployed at any time.
+- **The project stays in the root of the repo,** with the same `npm run build` to `dist/`, so Build & Deploy needs no
+  new paths.
+- **Swedish only,** and the text stays in the pages. solidev's folders of texts per language are not needed here.
+- **One home per fact:** phone, email, company number and opening hours in one file, as solidev's `details.yaml`. Each
+  icon once: the pages, header and footer drew 36 before, many of them the same.
+- **Same addresses,** without a slash at the end (`/tjanster`), since Google knows them. solidev ends its addresses
+  with a slash; this is a deliberate difference. An address with a slash is redirected to the one without.
+- **JavaScript only where it is needed:** the "Läs mer" popup and the contact form. The phone menu does without.
+- **Older iPhones** (iOS 14 to 16.3) keep working, as `astro.config.mjs` sees to.
+
+**Steps**
+
+Pages:
+
+- [x] Screenshots of every page as it is now, desktop and phone, to compare with
+- [x] The Astro project, with the layout, header, footer, details and icons
+- [x] Home, Tjänster, Om oss and Integritet, each with its own title, description, one canonical link and link preview
+      tags
+- [x] Kontakt, the same way
+- [x] A 404 page, answered with status 404
+- [x] The sitemap made by the build, so that no page is forgotten
+- [x] The logo in a size that fits: a 357 KB picture, 1600 px wide, was shown 4rem high; now 1 to 5 KB
+
+Form:
+
+- [x] The same messages without the libraries, shown when Skicka is pressed. The page follows the form service's rules
+      for email and phone, and a test keeps the two in step, as in solidev
+- [x] It works without JavaScript: a sent message leads to a thank-you page (`/tack`, not listed in search engines), and
+      one that was not sent to a message on `/kontakt`. Before, both led to `/kontakt` without a word. This
+      changed `form/service/` and its tests
+
+Accessibility:
+
+- [x] The popup as a real dialog: closes with Escape, keeps keyboard focus inside and is announced
+- [x] The menu button says whether the menu is open
+- [x] Contrast, approved by Eliya 2026-12-24. WCAG AA asks for 4.5, or 3 for large text. White on the amber button
+      has 2.15 and on the blue button 3.12; the blue words in the headings have 2.74 on the light blue band. Dark text
+      on the same amber has 8.26
+
+Tests and server:
+
+- [x] Page tests with Playwright in Chromium, WebKit and Firefox, desktop and phone: accessibility (axe) and the form
+- [x] The rest of them: broken links, requests to other domains, cookies, sideways scrolling, titles and canonical links,
+      the popup and the menu; and `tests.yml` runs them
+- [x] `deploy/Caddyfile`: addresses without a slash, the 404 page, a year's cache for Astro's files (`/_astro/`), and the
+      `Content-Security-Policy`, which the page tests load every page under
+- [x] `README.md`, `deploy/README.md`, `CLAUDE.md` and `dependabot.yml` (the React group goes) brought in line
+- [x] Dependabot's pull requests #1 to #4 closed, since they update packages that are gone
+
+Eliya looks at it:
+
+- [x] The site in a local preview, on Eliya's own phone (2026-12-24), before the branch went into main
+
+**When it is deployed:** the new `Caddyfile` and the new site belong together. The old one with the new site shows the
+home page at every other address, and the new one with the old site answers 404 there. So they go in right after each
+other, and the order and how to go back are written in `deploy/README.md` first.
 
 ### Not placed in a step
 
+- [ ] A preview image for shared links: the picture has to be made and approved first
 - [ ] CAA record for voltioel.se at one.com
 
 ## Open decisions
 
-- **Astro:** move at all, or stay with React? The canonical links are a small change and can be fixed before the move.
 - **How long** does Voltio keep enquiries that do not lead to a job? The policy now says 12 months, as solidev's,
   but this is Voltio's own promise to make.
 - **Phone number:** the page requires it, the service does not. Left as it was; solidev has it optional in both.

@@ -1,0 +1,68 @@
+---
+import { Picture } from 'astro:assets';
+import electrician from '../assets/electrician.jpg';
+import Icon from '../components/icon.astro';
+import Page from '../layouts/page.astro';
+---
+<Page
+  title="Om oss — Voltio EL AB"
+  description="Läs mer om Voltio EL AB. Auktoriserade elektriker med över 10 års erfarenhet i Södertälje och Stockholm."
+  path="/om-oss"
+>
+  <div class="page-header">
+    <div class="container">
+      <h1>Om <span>Voltio EL AB</span></h1>
+      <p>Din trygga och erfarna elektriker i Södertälje och Stockholm</p>
+    </div>
+  </div>
+
+  <section class="section-white">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h2>Välkommen till Voltio EL AB</h2>
+          <p>Välkommen till Voltio EL AB – din trygga och erfarna elektriker i Södertälje och Stockholm. Med över 10 års erfarenhet erbjuder vi professionella elinstallationer och moderna tekniska lösningar för både privatpersoner och företag.</p>
+          <p>Vi är specialiserade inom belysning, installation av elbilsladdare samt kompletta elsystem för hem och verksamheter. Vårt arbete präglas alltid av kvalitet, säkerhet och noggrannhet, där varje projekt utförs enligt de senaste branschstandarderna.</p>
+          <p>Hos oss får du pålitlig service, hög kompetens och lösningar anpassade efter dina behov. Vi strävar alltid efter att leverera hållbara och effektiva resultat med fokus på kundnöjdhet och professionalism.</p>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <Icon name="people" size={32} />
+              <div class="stat-num">2</div>
+              <div class="stat-label">Certifierade Elektriker</div>
+            </div>
+            <div class="stat-card">
+              <Icon name="award" size={32} />
+              <div class="stat-num">10+</div>
+              <div class="stat-label">Års Erfarenhet</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-img-wrap">
+          <Picture src={electrician} alt="Voltio EL AB elektriker i arbete" formats={['webp']}
+            widths={[400, 700, 1000, 1200]} sizes="(min-width: 1024px) 45vw, 95vw" />
+        </div>
+      </div>
+
+      <div class="why-section">
+        <h2>Varför välja Voltio EL AB?</h2>
+        <div class="why-cards">
+          <div class="why-card">
+            <Icon name="shield" size={48} />
+            <h3>Certifierade &amp; Försäkrade</h3>
+            <p>Alla våra elektriker är fullt certifierade och företaget är försäkrat. Du kan känna dig trygg med våra tjänster.</p>
+          </div>
+          <div class="why-card">
+            <Icon name="award" size={48} />
+            <h3>Över 10 Års Erfarenhet</h3>
+            <p>Med lång erfarenhet inom elbranschen kan vi hantera alla typer av elprojekt med professionalism och expertis.</p>
+          </div>
+          <div class="why-card">
+            <Icon name="check" size={48} />
+            <h3>Kvalitetsgaranti</h3>
+            <p>Vi står bakom vårt arbete med garantier på både material och utförande. Din nöjdhet är vår prioritet.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Page>

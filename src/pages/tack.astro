@@ -1,0 +1,22 @@
+---
+// Where the contact form leads when the message was sent. Search engines are asked not to list it (lib/listed.ts).
+import Page from '../layouts/page.astro';
+---
+<Page
+  title="Tack — Voltio EL AB"
+  description="Ditt meddelande till Voltio EL AB har skickats."
+  path="/tack"
+>
+  <div class="page-header">
+    <div class="container">
+      <h1>Tack!</h1>
+      <p>Ditt meddelande har skickats. Vi återkommer så snart som möjligt.</p>
+    </div>
+  </div>
+
+  <section class="section-white">
+    <div class="container section-center">
+      <a href="/" class="btn btn-blue">Till startsidan</a>
+    </div>
+  </section>
+</Page>

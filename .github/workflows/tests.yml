@@ -1,6 +1,7 @@
-# The site must build, and the form service's tests must pass. Runs on every push to main and every pull request, and
-# Build & Deploy (deploy-linux.yml) runs it before it builds. Dependabot's pull requests live on branches of their own,
-# so only main's pushes are taken, or they would be tested twice.
+# The tests: the site's in Chromium, WebKit and Firefox at desktop and phone width, and the form service's. They run on
+# every push to main and every pull request, and Build & Deploy (deploy-linux.yml) runs them before it builds.
+# Dependabot's pull requests live on branches of their own, so only main's pushes are taken, or they would be tested
+# twice.
 # Only on GitHub's own machines: the repo is public, so a pull request must never reach the self-hosted runner.
 name: Tests
 
@@ -14,7 +15,6 @@ permissions:
   contents: read
 
 jobs:
-  # Page tests come with the move to Astro (plan.md, step 4).
   site:
     runs-on: ubuntu-latest
     steps:
@@ -24,7 +24,8 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
       - run: npm ci
-      - run: npm run build
+      - run: npx playwright install --with-deps chromium webkit firefox
+      - run: npm test
 
   form:
     runs-on: ubuntu-latest

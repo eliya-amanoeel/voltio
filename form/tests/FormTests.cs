@@ -74,10 +74,10 @@ public sealed class FormTests : IDisposable
         Assert.Equal(ok ? """{"ok":true}""" : """{"ok":false}""", await response.Content.ReadAsStringAsync());
     }
 
-    static void LeadsToKontakt(HttpResponseMessage response)
+    static void LeadsTo(HttpResponseMessage response, string page)
     {
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
-        Assert.Equal("/kontakt", response.Headers.Location?.OriginalString);
+        Assert.Equal(page, response.Headers.Location?.OriginalString);
     }
 
     [Fact]
@@ -106,10 +106,17 @@ public sealed class FormTests : IDisposable
     }
 
     [Fact]
-    public async Task A_plain_post_is_sent_and_leads_back_to_the_contact_page()
+    public async Task A_plain_post_leads_to_the_thank_you_page()
     {
-        LeadsToKontakt(await Post(Service(), Visitor(), json: false));
+        LeadsTo(await Post(Service(), Visitor(), json: false), "/tack");
         Assert.Single(mails.Sent);
+    }
+
+    [Fact]
+    public async Task A_refused_plain_post_leads_to_the_failure_message()
+    {
+        LeadsTo(await Post(Service(), With(Visitor(), "email", "anna"), json: false), "/kontakt#inte-skickat");
+        Assert.Empty(mails.Sent);
     }
 
     [Theory]
@@ -160,7 +167,10 @@ public sealed class FormTests : IDisposable
     [Fact]
     public async Task The_spam_trap_answers_as_if_sent_and_sends_nothing()
     {
-        await AnswersJson(await Post(Service(), With(Visitor(), "website", "https://example.com")), HttpStatusCode.OK, ok: true);
+        var client = Service();
+        var spam = With(Visitor(), "website", "https://example.com");
+        await AnswersJson(await Post(client, spam), HttpStatusCode.OK, ok: true);
+        LeadsTo(await Post(client, spam, json: false), "/tack");
         Assert.Empty(mails.Sent);
     }
 
@@ -170,7 +180,7 @@ public sealed class FormTests : IDisposable
         var client = Service();
         for (var i = 0; i < 5; i++) await AnswersJson(await Post(client, Visitor()), HttpStatusCode.OK, ok: true);
         await AnswersJson(await Post(client, Visitor()), HttpStatusCode.TooManyRequests, ok: false);
-        LeadsToKontakt(await Post(client, Visitor(), json: false));
+        LeadsTo(await Post(client, Visitor(), json: false), "/kontakt#inte-skickat");
         Assert.Equal(5, mails.Sent.Count);
         await AnswersJson(await Post(client, Visitor(), visitor: "203.0.113.6"), HttpStatusCode.OK, ok: true);
     }
@@ -206,7 +216,9 @@ public sealed class FormTests : IDisposable
     public async Task Tells_the_visitor_when_one_com_does_not_take_the_mail()
     {
         mails.Failure = new IOException("one.com said no");
-        await AnswersJson(await Post(Service(), Visitor()), HttpStatusCode.BadGateway, ok: false);
+        var client = Service();
+        await AnswersJson(await Post(client, Visitor()), HttpStatusCode.BadGateway, ok: false);
+        LeadsTo(await Post(client, Visitor(), json: false), "/kontakt#inte-skickat");
     }
 
     [Fact]
@@ -242,7 +254,7 @@ public sealed class FormTests : IDisposable
     [Fact]
     public async Task Any_other_way_of_asking_leads_to_the_contact_page()
     {
-        LeadsToKontakt(await Service().GetAsync("/send.ashx"));
+        LeadsTo(await Service().GetAsync("/send.ashx"), "/kontakt");
     }
 
     /// <summary>The stand-in for one.com: keeps what would be sent, or fails as told.</summary>

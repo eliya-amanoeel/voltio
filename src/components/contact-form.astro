@@ -1,0 +1,149 @@
+---
+// The contact form. It is a plain form post to the form service (form/service/), so it works without JavaScript: a sent
+// message leads to /tack, and one that was not sent back to the message under the button. The script below says under
+// each field what is not right, and sends the form without leaving the page, so that nothing written is lost when it
+// fails; without JavaScript the browser's own checks stand in.
+import { details, mailHref } from '../lib/details';
+import { limits, patterns } from '../lib/form-rules';
+
+/** A one-line field: what it is, and what is said under it when it is empty or not written right. */
+interface Input {
+  name: string;
+  label: string;
+  placeholder: string;
+  type: 'text' | 'email' | 'tel';
+  autocomplete: 'given-name' | 'family-name' | 'email' | 'tel';
+  empty: string;
+  pattern?: string;
+  wrong?: string;
+}
+
+const rows: Input[][] = [
+  [
+    { name: 'firstName', label: 'Förnamn', placeholder: 'Ditt förnamn', type: 'text', autocomplete: 'given-name',
+      empty: 'Ange förnamn' },
+    { name: 'lastName', label: 'Efternamn', placeholder: 'Ditt efternamn', type: 'text', autocomplete: 'family-name',
+      empty: 'Ange efternamn' },
+  ],
+  [
+    { name: 'email', label: 'E-post', placeholder: 'din@epost.se', type: 'email', autocomplete: 'email',
+      empty: 'Ange e-postadress', pattern: patterns.email, wrong: 'Ogiltig e-postadress' },
+    { name: 'phone', label: 'Telefon', placeholder: 'Ditt telefonnummer', type: 'tel', autocomplete: 'tel',
+      empty: 'Ange telefonnummer', pattern: patterns.phone, wrong: 'Ogiltigt telefonnummer (7–15 siffror)' },
+  ],
+];
+const most = new Intl.NumberFormat('sv').format(limits.message);
+---
+<form class="contact-form" action="/send.ashx" method="post">
+  {/* The spam trap: people never see it, so a message with it filled in is spam. */}
+  <input type="text" name="website" autocomplete="off" hidden />
+  {rows.map((row) => (
+    <div class="form-row">
+      {row.map((field) => (
+        <div class="form-group">
+          <label for={field.name}>{field.label}</label>
+          <input id={field.name} name={field.name} type={field.type} placeholder={field.placeholder}
+            autocomplete={field.autocomplete} required maxlength={limits.field} pattern={field.pattern}
+            aria-describedby={`${field.name}-problem`} data-empty={field.empty} data-wrong={field.wrong} />
+          <span class="field-error" id={`${field.name}-problem`} role="alert"></span>
+        </div>
+      ))}
+    </div>
+  ))}
+  {/* No maxlength here: the browser would cut a pasted message without a word. The script checks its length. */}
+  <div class="form-group">
+    <label for="message">Meddelande</label>
+    <textarea id="message" name="message" placeholder="Beskriv ditt ärende..." required
+      aria-describedby="message-problem" data-empty="Skriv ett meddelande" data-max={limits.message}
+      data-too-long={`Meddelandet får vara högst ${most} tecken`}></textarea>
+    <span class="field-error" id="message-problem" role="alert"></span>
+  </div>
+  <button type="submit" class="btn btn-blue btn-full" data-sending="Skickar...">Skicka</button>
+  {/* Shown by the script when sending fails, and by its address (#…) when the form service sends the visitor back. */}
+  <p class="form-failed" id="inte-skickat" tabindex="-1">
+    Något gick fel. Försök igen eller kontakta oss direkt på <a href={mailHref}>{details.email}</a>
+  </p>
+  <p class="form-privacy">Vi använder uppgifterna för att svara dig. Läs mer i vår <a href="/integritet">integritetspolicy</a>.</p>
+</form>
+
+<script>
+  /** How long the page waits for the form service. The service itself gives up on one.com after 15 seconds, so this is
+   *  only reached when the connection fails. A timer rather than AbortSignal.timeout(), which iPhones before iOS 16 do
+   *  not have. */
+  const waitAtMost = 20_000;
+
+  type Field = HTMLInputElement | HTMLTextAreaElement;
+
+  const form = document.querySelector<HTMLFormElement>('.contact-form')!;
+  const button = form.querySelector<HTMLButtonElement>('button')!;
+  const failed = form.querySelector<HTMLElement>('.form-failed')!;
+  const fields = form.querySelectorAll<Field>('[aria-describedby]');
+  const label = button.textContent;
+  form.noValidate = true; // the script says it itself, under each field
+
+  /** What is not right with a field, or '' when it is right. Spaces alone count as empty, as in the form service. */
+  function problemWith(field: Field): string {
+    const value = field.value.trim();
+    const { empty, wrong, max, tooLong } = field.dataset;
+    if (!value) return empty!;
+    if (field.validity.patternMismatch) return wrong!;
+    return max && value.length > Number(max) ? tooLong! : '';
+  }
+
+  /** Says under the field what is not right, or takes it away. */
+  function check(field: Field): boolean {
+    const problem = problemWith(field);
+    document.getElementById(field.getAttribute('aria-describedby')!)!.textContent = problem;
+    if (problem) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return !problem;
+  }
+
+  /** Sends the form the way the browser would, but asks for JSON: {"ok": true} means the message was sent. */
+  async function send(): Promise<boolean> {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), waitAtMost);
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: new URLSearchParams(new FormData(form) as unknown as Record<string, string>),
+        signal: stop.signal,
+      });
+      return (await response.json()).ok === true;
+    } catch {
+      return false; // no connection, no answer in time, or an answer that is not the form service's
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // The fields are checked when the visitor sends, and one that was pointed out again as they correct it. Not when they
+  // leave a field: a message that appeared then would move the button away from under the press.
+  for (const field of fields) {
+    field.addEventListener('input', () => {
+      if (field.hasAttribute('aria-invalid')) check(field);
+    });
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return; // a second press while the first is being sent
+    const wrong = [...fields].filter((field) => !check(field));
+    if (wrong.length) return wrong[0].focus();
+
+    failed.classList.remove('shown');
+    button.disabled = true;
+    button.textContent = button.dataset.sending!;
+    const sent = await send();
+    button.disabled = false;
+    button.textContent = label;
+    if (sent) {
+      form.reset(); // so that the form is empty if the visitor comes back to it
+      location.assign('/tack');
+    } else {
+      failed.classList.add('shown');
+      failed.focus();
+    }
+  });
+</script>

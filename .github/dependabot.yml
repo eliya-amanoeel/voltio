@@ -10,11 +10,15 @@ updates:
     schedule:
       interval: weekly
     groups:
-      # React's two packages must have the same version, so they always move together, also to a new major version.
-      react:
-        patterns: [react, react-dom]
       npm:
         update-types: [minor, patch]
+    ignore:
+      # As in solidev: Node's types follow the Node version in .nvmrc, which is changed by hand.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+      # As in solidev: TypeScript 7 waits until Astro's checker (@astrojs/check) accepts it; 0.9.12 accepts 5 and 6.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: nuget
     directories:
