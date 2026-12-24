@@ -1,8 +1,8 @@
 # Dependabot: a pull request for each new version, once a week (homelab ADR 0022, HL-128; solidev's pattern).
 # Small updates (minor and patch) come together, one pull request per kind; a new major version comes on its own, since
 # that is the kind that breaks things. The tests run on every pull request (workflows/tests.yml). Merging is the
-# approval; visitors get it at the next Build & Deploy. Security fixes do not wait for the week, once Dependabot's
-# security updates are switched on in the repo's settings.
+# approval; visitors get it at the next Build & Deploy. Security fixes do not wait for the week: Dependabot's
+# security updates are switched on in the repo's settings, and bring a pull request as soon as an alert has a fix.
 version: 2
 updates:
   - package-ecosystem: npm

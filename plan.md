@@ -1,7 +1,7 @@
 # Voltio: plan
 
-**Status (2026-12-24):** Eliya gave the go for steps 1 to 3; step 4 waits. Steps 1 to 3 are built and checked on the
-Mac, but not committed, pushed or deployed. The findings describe voltio as it was before.
+**Status (2026-12-24):** Eliya gave the go for steps 1 to 3; step 4 waits. Steps 1 to 3 are built and
+pushed, the tests pass on GitHub, and Dependabot is on. Not deployed yet. The findings describe voltio as it was before.
 
 What voltio can borrow from the solidev repo, found by comparing the two repos and opening the live voltio pages in a
 browser on 2026-12-24. The infrastructure is already nearly the same: container pattern, systemd protections, deploy
@@ -92,8 +92,7 @@ and the tests of drawings and animations.
 
 - [x] `dependabot.yml` after solidev's pattern
 - [x] A build check on pull requests (`tests.yml`), only on GitHub's own machines, since the repo is public
-- [ ] Alerts and security updates switched on in the repo's settings on GitHub, after the push: before it, GitHub
-      would open pull requests for the 4 packages already updated here
+- [x] Alerts and security updates switched on in the repo's settings on GitHub
 - [x] The 4 vulnerable packages updated
 - [ ] MailKit 5, and the `Pkcs` package and its line in `dependabot.yml` removed with it
 
