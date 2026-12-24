@@ -50,6 +50,150 @@ import { services } from '../lib/services';
   </dialog>
 </Page>
 
+<style>
+  .service-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  @media (min-width:768px) {
+    .service-cards-grid { grid-template-columns: repeat(2,1fr); }
+    .service-cards-grid > *:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      max-width: calc(50% - 0.75rem);
+      justify-self: center;
+    }
+  }
+
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    transition: box-shadow .2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .service-card:hover { box-shadow: var(--shadow-lg); }
+
+  .service-card-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .5rem;
+  }
+  .service-card-head :global(svg) { color: var(--blue-500); flex-shrink: 0; }
+  .service-card--urgent { border-left: 3px solid var(--amber-500); }
+  .service-card--urgent .service-card-head :global(svg) { color: var(--amber-500); }
+  .service-card-head h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--gray-900);
+  }
+  .service-card-desc { color: var(--gray-600); margin-bottom: 1rem; font-size: .9rem; }
+
+  .service-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem;
+  }
+  .service-feature {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .service-feature :global(svg)  { color: var(--blue-500); flex-shrink: 0; }
+  .service-feature span { color: var(--gray-600); font-size: .875rem; }
+
+  /* "Läs mer": the popup */
+  .modal {
+    width: calc(100% - 2rem);
+    max-width: 540px;
+    max-height: 90vh;
+    margin: auto;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--white);
+    overflow-y: auto;
+  }
+  .modal::backdrop {
+    background: rgba(0, 0, 0, .45);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .modal[open] { animation: modal-scale .2s ease; }
+    .modal::backdrop { animation: modal-fade .2s ease; }
+  }
+  :global(html:has(.modal[open])) { overflow: hidden; }
+  @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+
+  .modal-card { position: relative; padding: 2rem; }
+  .modal-card .service-features { margin-bottom: 1.25rem; }
+  @keyframes modal-scale {
+    from { opacity: 0; transform: scale(.96); }
+    to   { opacity: 1; transform: scale(1);   }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--gray-600);
+    padding: .25rem;
+    line-height: 0;
+    border-radius: 4px;
+  }
+  .modal-close:hover { color: var(--gray-700); background: var(--gray-100); }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .75rem;
+    padding-right: 2rem;
+  }
+  .modal-head :global(svg) { color: var(--blue-500); flex-shrink: 0; }
+  .modal-head h2 { font-size: 1.25rem; font-weight: 600; color: var(--gray-900); }
+
+  .modal-desc {
+    color: var(--gray-600);
+    font-size: .9rem;
+    margin-bottom: 1rem;
+  }
+  .modal-details {
+    color: var(--gray-600);
+    font-size: .9rem;
+    line-height: 1.65;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-200);
+  }
+
+  /* Global, since the script below makes the button. */
+  :global(.service-read-more) {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    margin-top: .875rem;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--blue-700);
+    font-size: .875rem;
+    font-weight: 500;
+    cursor: pointer;
+    align-self: flex-end;
+  }
+  :global(.service-read-more:hover) { color: var(--blue-800); }
+
+  /* "Läs mer" where the popup is not used: the text opens in the card. */
+  .service-more { display: flex; flex-direction: column; margin-top: .875rem; }
+  .service-more :global(.service-read-more) { display: flex; justify-content: flex-end; margin-top: 0; list-style: none; }
+  .service-more :global(.service-read-more)::-webkit-details-marker { display: none; }
+  .service-more .modal-details { margin-top: .875rem; }
+</style>
+
 <script>
   // The popup: the card's own texts in a <dialog>, which keeps the keyboard inside, closes with Escape and gives the
   // place on the page back by itself. Browsers without it (iPhones before iOS 15.4) open the text in the card.

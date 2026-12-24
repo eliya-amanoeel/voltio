@@ -5,7 +5,10 @@ import Footer from '../components/footer.astro';
 import Header from '../components/header.astro';
 import { details, phoneNumber } from '../lib/details';
 import { listed } from '../lib/listed';
-import '../style.css';
+// The font is served from this site, not from Google, so visitors' IP addresses stay here (pages/integritet.astro).
+import '@fontsource-variable/space-grotesk';
+import '../styles/tokens.css';
+import '../styles/base.css';
 
 interface Props {
   title: string;

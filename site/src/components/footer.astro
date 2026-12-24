@@ -16,3 +16,26 @@ import Icon from './icon.astro';
     </div>
   </div>
 </footer>
+
+<style>
+  .site-footer { background: var(--gray-900); color: var(--white); }
+  .footer-inner { padding: 3rem 0; }
+  .footer-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  @media (min-width:640px) {
+    .footer-row { flex-direction: row; justify-content: space-between; align-items: center; }
+  }
+  .footer-contact-item { display: flex; align-items: center; color: var(--gray-300); }
+  .footer-contact-item :global(svg)            { margin-right: .75rem; flex-shrink: 0; }
+  .footer-contact-item a              { color: var(--gray-300); transition: color .2s; }
+  .footer-contact-item a:hover        { color: var(--blue-300); }
+
+  .footer-sep  { border: none; border-top: 1px solid var(--gray-700); margin: 2rem 0; }
+  .footer-copy { color: var(--gray-400); font-size: .875rem; text-align: center; }
+  .footer-copy a { color: var(--gray-300); text-decoration: underline; white-space: nowrap; }
+  .footer-copy a:hover { color: var(--blue-300); }
+</style>

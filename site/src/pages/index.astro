@@ -52,3 +52,86 @@ import { services } from '../lib/services';
     </div>
   </section>
 </Page>
+
+<style>
+  .hero-section {
+    background: linear-gradient(to right, var(--blue-50), var(--blue-100));
+    padding: 5rem 0;
+  }
+  .hero-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero-split { grid-template-columns: 1fr 1fr; }
+  }
+  .hero-split-text h1 {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 500;
+    color: var(--gray-900);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+  .hero-split-text h1 span { color: var(--blue-700); }
+  .hero-split-text > p {
+    font-size: 1.125rem;
+    color: var(--gray-600);
+    margin-bottom: 2rem;
+  }
+  .hero-cta .btn { gap: .5rem; }
+  .hero-cta {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+  .hero-icons {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+  .hero-icon-item { text-align: center; }
+  .hero-icon-item :global(svg) { color: var(--blue-500); margin: 0 auto .5rem; }
+  .hero-icon-item p { font-size: .875rem; color: var(--gray-600); }
+
+  .services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .service-tile {
+    flex: 0 1 calc(50% - 0.75rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-100);
+    color: var(--gray-800);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+  }
+  @media (min-width:640px)  { .service-tile { flex-basis: calc(33.333% - 1rem); } }
+  @media (min-width:1024px) { .service-tile { flex-basis: calc(25% - 1.125rem); } }
+  .service-tile:hover {
+    border-color: var(--blue-200);
+    box-shadow: var(--shadow-md);
+    background: var(--blue-50);
+  }
+  .service-tile :global(svg) {
+    color: var(--blue-500);
+    margin-bottom: .75rem;
+    transition: transform .2s;
+  }
+  .service-tile:hover :global(svg) { transform: scale(1.1); }
+  .service-tile--urgent :global(svg) { color: var(--amber-500); }
+  .service-tile--urgent:hover { border-color: var(--amber-500); background: var(--amber-50); }
+  .service-tile--urgent:hover :global(svg) { color: var(--amber-600); }
+  .service-tile span { font-size: .875rem; line-height: 1.4; color: var(--gray-800); }
+</style>

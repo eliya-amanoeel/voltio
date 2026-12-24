@@ -66,6 +66,70 @@ const most = new Intl.NumberFormat('sv').format(limits.message);
   <p class="form-privacy">Vi använder uppgifterna för att svara dig. Läs mer i vår <a href="/integritet">integritetspolicy</a>.</p>
 </form>
 
+<style>
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  @media (min-width:640px) { .form-row { grid-template-columns: 1fr 1fr; } }
+
+  .form-group { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1rem; }
+  .form-group label { font-size: 1rem; font-weight: 500; color: var(--gray-900); }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: .5rem .75rem;
+    border: 1px solid var(--gray-200);
+    border-radius: calc(var(--radius) - 2px);
+    background: var(--gray-100);
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--gray-900);
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: #666D7A; opacity: 1; } /* the lightest that WCAG AA allows here */
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--blue-500);
+    box-shadow: 0 0 0 3px rgba(59,130,246,.15);
+    background: var(--white);
+  }
+  .form-group input[aria-invalid="true"],
+  .form-group textarea[aria-invalid="true"] {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220,38,38,.1);
+  }
+  .form-group input[aria-invalid="true"]:focus,
+  .form-group textarea[aria-invalid="true"]:focus {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220,38,38,.15);
+  }
+  .field-error { color: #dc2626; font-size: .875rem; }
+  .field-error:empty { display: none; }
+  .form-group textarea { min-height: 140px; resize: vertical; }
+  /* Sending failed: shown by the page's script, or by its address when the form service sends the visitor back. */
+  .form-failed {
+    display: none;
+    margin-top: 1rem;
+    padding: .75rem 1rem;
+    border: 1px solid #dc2626;
+    border-radius: calc(var(--radius) - 2px);
+    color: #b91c1c;
+    text-align: center;
+    scroll-margin-top: 50vh;
+  }
+  .form-failed.shown,
+  .form-failed:target { display: block; }
+  .form-failed a { text-decoration: underline; }
+  .form-privacy { margin-top: 1rem; font-size: .875rem; color: var(--gray-600); text-align: center; }
+  .form-privacy a { text-decoration: underline; }
+</style>
+
 <script>
   /** How long the page waits for the form service. The service itself gives up on one.com after 15 seconds, so this is
    *  only reached when the connection fails. A timer rather than AbortSignal.timeout(), which iPhones before iOS 16 do
