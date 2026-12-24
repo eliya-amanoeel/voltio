@@ -94,8 +94,8 @@ and the tests of drawings and animations.
 - [x] A build check on pull requests (`tests.yml`), only on GitHub's own machines, since the repo is public
 - [x] Alerts and security updates switched on in the repo's settings on GitHub
 - [x] The 4 vulnerable packages updated
-- [ ] MailKit 5 (pull request #8 fails until `Program.cs` sends the way solidev's does), and the `Pkcs` package and its
-      line in `dependabot.yml` removed with it
+- [x] MailKit 5, sending the way solidev does, and the `Pkcs` package and its lines in `dependabot.yml` removed with it
+- [ ] Dependabot's pull requests #7 and #8 closed, since the change above replaces them
 
 ### 3. Form service
 

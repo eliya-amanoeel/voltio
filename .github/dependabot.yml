@@ -29,11 +29,6 @@ updates:
     groups:
       nuget:
         update-types: [minor, patch]
-    ignore:
-      # Its major version follows .NET's, which is changed by hand; the package is only here for MimeKit's sake
-      # (form/service/Voltio.Form.csproj).
-      - dependency-name: System.Security.Cryptography.Pkcs
-        update-types: ['version-update:semver-major']
 
   # The workflows name each action by its major version (@v7), so only a new major version brings a pull request, and
   # there is nothing small to group.

@@ -8,6 +8,7 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.RateLimiting;
+using MailKit;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -207,7 +208,7 @@ class SmtpMailer(IOptions<SmtpOptions> options) : IMailer
         using var client = new SmtpClient { Timeout = (int)timeout.TotalMilliseconds };
         await client.ConnectAsync(smtp.Host, smtp.Port, SecureSocketOptions.StartTls, cancel.Token);
         await client.AuthenticateAsync(smtp.User, smtp.Password, cancel.Token);
-        await client.SendAsync(mail, cancel.Token);
+        await client.SendAsync(new SendRequest(mail), cancel.Token);
         await client.DisconnectAsync(true, cancel.Token);
     }
 }
