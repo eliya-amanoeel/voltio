@@ -96,6 +96,11 @@ a   { text-decoration: none; color: inherit; }
 .btn-blue:hover    { background: var(--blue-800); }
 .btn-amber         { background: var(--amber-500); color: var(--gray-900); }
 .btn-amber:hover   { background: var(--amber-600); }
-.btn-outline       { background: transparent; color: var(--blue-700); }
+.btn-outline { /* the border takes its room from the padding, so that the button is as large as the others */
+  padding: calc(.5rem - 1px) calc(1rem - 1px);
+  border: 1px solid var(--blue-700);
+  background: transparent;
+  color: var(--blue-700);
+}
 .btn-outline:hover { background: var(--blue-50); }
 .btn-full          { width: 100%; }
