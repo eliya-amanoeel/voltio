@@ -118,48 +118,6 @@ Then run the checks in step 4. To go back, copy `/root/Caddyfile.old` over it an
 **The form service counts messages by the address this Caddyfile passes on.** Without it every visitor looks like
 `edge`, and all share the same 5 messages an hour.
 
-## Deploying the move to Astro (once, from the Mac, in this repo)
-
-The site before the move and the one after it need different Caddyfiles. The old Caddyfile shows the new site's home
-page at every other address, and the new one answers 404 for the old site's pages. So the new Caddyfile waits on the
-container, checked, and goes in as soon as the workflow is done.
-
-1. Keep what runs today, and put the new Caddyfile beside the old:
-
-   ```bash
-   ssh root@CONTAINER_IP 'cp /etc/caddy/Caddyfile /root/Caddyfile.old && cp -a /var/www/voltio /root/voltio-site.old && cp -a /opt/voltio-form /root/voltio-form.old'
-   scp deploy/Caddyfile root@CONTAINER_IP:/root/Caddyfile.new
-   ssh root@CONTAINER_IP 'caddy validate --adapter caddyfile --config /root/Caddyfile.new'
-   ```
-
-2. Run the workflow, and as soon as it is green:
-
-   ```bash
-   ssh root@CONTAINER_IP 'cp /root/Caddyfile.new /etc/caddy/Caddyfile && systemctl reload caddy'
-   ```
-
-3. Run the checks in step 4 above, but wait with the real message.
-
-4. Check that visitors are counted one by one. This sends six empty messages from the Mac, which mail nothing. The last
-   number should be `429`: the Mac has used up its five for this hour.
-
-   ```bash
-   for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w "%{http_code} " -H 'Accept: application/json' https://voltioel.se/send.ashx -d firstName=a; done; echo
-   ```
-
-   Now send the real message from a phone on mobile data, on `https://voltioel.se/kontakt`. It must be sent and arrive.
-   If it is refused, all visitors are counted as one. The Mac must not be on the phone's hotspot, or the two are the
-   same visitor.
-
-To go back to the site as it was:
-
-```bash
-ssh root@CONTAINER_IP 'rsync -a --delete /root/voltio-site.old/ /var/www/voltio/ && rsync -a --delete /root/voltio-form.old/ /opt/voltio-form/ && systemctl restart voltio-form && cp /root/Caddyfile.old /etc/caddy/Caddyfile && systemctl reload caddy'
-```
-
-When the new site has proved itself, remove the copies in `/root`, the runner's old `build` and `site` folders in
-`/home/runner/actions-runner/_work/voltio/voltio/`, and this section.
-
 ## Changing `voltio-form.service` later (container, as root)
 
 The unit is copied by hand, so a change to it here reaches the container only

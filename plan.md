@@ -7,11 +7,6 @@ deploy. The visitor statistics are switched on, counting from when the privacy p
 This file holds only what is open. What was found, decided and done before is in its history in git
 (`git log -p plan.md`).
 
-## When the new site has proved itself
-
-- [ ] The copies in the container's `/root` and the runner's old `build` and `site` folders removed, and the section
-      "Deploying the move to Astro" in `deploy/README.md`
-
 ## Any time
 
 - [ ] Dependabot's alerts for `domutils` and `css-what`: both come with `svgo`, which Astro's build uses, and reach no
