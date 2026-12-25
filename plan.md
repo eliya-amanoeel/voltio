@@ -14,5 +14,7 @@ This file holds only what is open. What was found, decided and done before is in
 
 ## Any time
 
-- [ ] Dependabot's alerts for `domutils` and `css-what`: both come with Astro's build tool, reach no visitor, and wait
-      for an Astro version with a fix. solidev has the same
+- [ ] Dependabot's alerts for `domutils` and `css-what`: both come with `svgo`, which Astro's build uses, and reach no
+      visitor. They wait for an `svgo` version that takes the fixed ones (svg/svgo#2357). If that is a 4.x, updating the
+      lockfile is enough; otherwise it takes a new Astro version too. amaeli and solidev have the same. Until then
+      Dependabot's own runs for them can fail under Actions
