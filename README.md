@@ -70,4 +70,6 @@ Merging changes nothing for visitors until the next deploy.
 The source code is licensed under [MIT](LICENSE), © 2026 Eliya Amanoeel.
 
 The license does not cover Voltio EL AB's logo, texts and images (in `site/`).
-They belong to Voltio EL AB and may not be used without permission.
+They belong to Voltio EL AB and may not be used without permission. The photo of the breakers
+(`site/src/assets/breakers.jpg`) is not Voltio's: it is in the public domain (CC0),
+[from rawpixel](https://www.rawpixel.com/image/5921188/photo-image-public-domain-technology-free).

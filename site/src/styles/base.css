@@ -1,13 +1,11 @@
 /* What the pages share. The rest is styled where it is: in its page or component. */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { font-size: 14px; }
-
 body {
   font-family: 'Space Grotesk Variable', sans-serif;
   background: var(--white);
   color: var(--gray-900);
-  line-height: 1.5;
+  line-height: 1.55;
   /* On a short page the footer still ends at the bottom of the screen. */
   display: flex;
   flex-direction: column;
@@ -15,89 +13,63 @@ body {
 }
 main { flex: 1; }
 
+h1, h2, h3 { line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 1.1rem + 3.6vw, 3.75rem); font-weight: 600; }
+h2 { font-size: clamp(1.875rem, 3.4vw, 2.75rem); font-weight: 600; }
+h3 { font-size: 1.375rem; font-weight: 600; }
+
 img { max-width: 100%; height: auto; display: block; }
 a   { text-decoration: none; color: inherit; }
 
+/* The ring around what the keyboard is on. A dark or amber block sets its own colour. */
+:focus-visible { outline: 3px solid var(--focus, var(--blue-700)); outline-offset: 3px; }
+
 /* A block's width and its space at the sides */
 .container {
+  width: 100%;
   max-width: 80rem;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 1.25rem;
 }
-@media (min-width:640px)  { .container { padding: 0 1.5rem; } }
-@media (min-width:1024px) { .container { padding: 0 2rem; } }
+@media (min-width:640px)  { .container { padding: 0 2rem; } }
 
-/* The light blue band at the top of a page */
+/* The dark band at the top of a page, with the logo's bolt */
 .page-header {
-  background: linear-gradient(to right, var(--blue-50), var(--blue-100));
-  padding: 4rem 0;
-  text-align: center;
-}
-.page-header h1 {
-  font-size: clamp(1.875rem,4vw,2.25rem);
-  font-weight: 500;
-  color: var(--gray-900);
-  margin-bottom: .5rem;
-  line-height: 1.3;
-}
-.page-header h1 span { color: var(--blue-700); }
-.page-header p { font-size: 1.125rem; color: var(--gray-600); }
-
-/* A section, and a heading with a text in its middle */
-.section-white { background: var(--white); padding: 5rem 0; }
-
-.section-center { text-align: center; margin-bottom: 3rem; }
-.section-center h2 {
-  font-size: clamp(1.875rem,4vw,2.25rem);
-  font-weight: 500;
-  color: var(--gray-900);
-  margin-bottom: 1rem;
-}
-.section-center p {
-  font-size: 1.25rem;
-  color: var(--gray-600);
-  max-width: 48rem;
-  margin: 0 auto;
-}
-
-/* The photo on Hem and Om oss */
-.about-img-wrap {
-  border-radius: var(--radius);
+  --focus: var(--blue-300);
+  position: relative;
   overflow: hidden;
-  box-shadow: var(--shadow-xl);
-  width: 100%;
-  aspect-ratio: 16/9;
-  background: var(--gray-200);
-  display: flex;
-  align-items: center;
+  background: var(--gray-900);
+  color: var(--white);
+  padding: clamp(3rem, 7vw, 6rem) 0;
 }
-.about-img-wrap picture { width: 100%; }
-.about-img-wrap img { width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.page-header .container { position: relative; }
+.page-header h1 { margin-bottom: 1rem; }
+.page-header p { font-size: 1.25rem; color: var(--gray-300); max-width: 36rem; text-wrap: balance; }
+
+/* A section */
+.section-white { background: var(--white); padding: clamp(3.5rem, 7vw, 6rem) 0; }
 
 /* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: .5rem 1rem;
+  gap: .5rem;
+  min-height: 3rem;
+  padding: .625rem 1.375rem;
   border-radius: calc(var(--radius) - 2px);
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 500;
+  font-size: 1.0625rem;
+  font-weight: 600;
   cursor: pointer;
   border: none;
-  transition: background .2s;
+  transition: background .2s, color .2s;
   text-decoration: none;
 }
 .btn-blue          { background: var(--blue-700); color: var(--white); }
 .btn-blue:hover    { background: var(--blue-800); }
 .btn-amber         { background: var(--amber-500); color: var(--gray-900); }
 .btn-amber:hover   { background: var(--amber-600); }
-.btn-outline { /* the border takes its room from the padding, so that the button is as large as the others */
-  padding: calc(.5rem - 1px) calc(1rem - 1px);
-  border: 1px solid var(--blue-700);
-  background: transparent;
-  color: var(--blue-700);
-}
-.btn-outline:hover { background: var(--blue-50); }
+.btn-outline       { box-shadow: inset 0 0 0 2px var(--gray-400); color: var(--white); } /* on dark */
+.btn-outline:hover { background: var(--white); color: var(--gray-900); }
 .btn-full          { width: 100%; }

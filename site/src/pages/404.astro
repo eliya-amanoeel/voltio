@@ -1,11 +1,13 @@
 ---
 // The page for an address that does not exist. The web server shows it, with status 404 (deploy/Caddyfile).
+import Bolt from '../components/bolt.astro';
 import Page from '../layouts/page.astro';
 
 const text = 'Adressen kan vara fel eller så har sidan flyttats.';
 ---
 <Page title="Sidan finns inte — Voltio EL AB" description={text} path="/404">
   <div class="page-header">
+    <Bolt />
     <div class="container">
       <h1>Sidan finns inte</h1>
       <p>{text}</p>
@@ -13,7 +15,7 @@ const text = 'Adressen kan vara fel eller så har sidan flyttats.';
   </div>
 
   <section class="section-white">
-    <div class="container section-center">
+    <div class="container">
       <a href="/" class="btn btn-blue">Till startsidan</a>
     </div>
   </section>

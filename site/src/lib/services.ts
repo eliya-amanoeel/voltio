@@ -1,7 +1,8 @@
-// Voltio's services: their names on the home page, and their cards and "Läs mer" texts on Tjänster.
+// Voltio's services: their tiles on Hem, and their cards and "Läs mer" texts on Tjänster.
 import type { IconName } from '../components/icon.astro';
 
 interface Service {
+  id: string; // its place on Tjänster: /tjanster#id
   icon: IconName;
   title: string;
   summary: string;
@@ -12,6 +13,7 @@ interface Service {
 
 export const services: Service[] = [
   {
+    id: 'akut-el-jour',
     icon: 'alert',
     title: 'Akut El Jour',
     summary: 'Vi finns tillgängliga dygnet runt för akuta elfel och nödsituationer.',
@@ -24,6 +26,7 @@ export const services: Service[] = [
       'strömavbrott. Vi prioriterar alltid säkerheten och arbetar metodiskt tills problemet är helt löst.',
   },
   {
+    id: 'nyinstallation',
     icon: 'bolt',
     title: 'Nyinstallation',
     summary: 'Kompletta elinstallationer för nybyggnation, tillbyggnader och renoveringar.',
@@ -35,6 +38,7 @@ export const services: Service[] = [
       'noggrann slutbesiktning som säkerställer att allt fungerar korrekt och säkert.',
   },
   {
+    id: 'felsokning',
     icon: 'wrench',
     title: 'Felsökning och Reparation',
     summary: 'Experthjälp med att hitta och åtgärda elfel i befintliga system.',
@@ -46,6 +50,7 @@ export const services: Service[] = [
       'det korrekt och dokumenterar allt som gjorts för din trygghet.',
   },
   {
+    id: 'renovering',
     icon: 'renew',
     title: 'Renovering av Elsystem',
     summary: 'Modernisering av äldre elsystem för ökad säkerhet och funktionalitet.',
@@ -57,8 +62,9 @@ export const services: Service[] = [
       'värmepumpar. Resultatet är ett säkrare hem och lägre risk för el-relaterade problem.',
   },
   {
+    id: 'belysning',
     icon: 'bulb',
-    title: 'Belysningsinstallation',
+    title: 'Belysnings\u00adinstallation', // may break there where it is narrow
     summary: 'Professionell installation av inomhus- och utomhusbelysning.',
     features: ['LED-belysning', 'Smart styrning', 'Utomhusbelysning', 'Dimmer & ljusdesign'],
     details:
@@ -68,6 +74,7 @@ export const services: Service[] = [
       'rörelsesensorer och smarta ljussystem som kan styras via app eller röst.',
   },
   {
+    id: 'elcentral',
     icon: 'panel',
     title: 'Elcentral & Säkringsbyten',
     summary: 'Installation och uppdatering av elcentraler och säkringssystem.',
@@ -79,6 +86,7 @@ export const services: Service[] = [
       'för att ge plats åt fler kretsar och ökad kapacitet.',
   },
   {
+    id: 'smart-hem',
     icon: 'home',
     title: 'Smart Hem',
     summary: 'Installation av smarta hemlösningar för komfort och energibesparing.',

@@ -1,0 +1,27 @@
+---
+// The bolt of the logo, drawn large at the side of the band at the top of a page. Decoration, so screen readers skip it.
+---
+<svg class="bolt" viewBox="400 197 286 378" aria-hidden="true">
+  <polygon class="side" points="530,250 686,197 553,352 612,340 400,575 510,400 442,408" />
+  <polygon class="face" points="530,250 606,224 494,382 442,408" />
+  <polygon class="edge" points="553,352 612,340 400,575 536,376" />
+</svg>
+
+<style>
+  .bolt {
+    position: absolute;
+    top: -22%;
+    right: -6rem;
+    height: 150%;
+  }
+  /* On a phone the text runs over it, so it is only a shade of the band. */
+  .side { fill: #16294A; }
+  .face { fill: #1B3358; }
+  .edge { fill: #13233F; }
+  @media (min-width:900px) {
+    .bolt { right: max(2rem, calc(50vw - 38rem)); }
+    .side { fill: var(--blue-500); }
+    .face { fill: var(--blue-300); }
+    .edge { fill: var(--blue-700); }
+  }
+</style>

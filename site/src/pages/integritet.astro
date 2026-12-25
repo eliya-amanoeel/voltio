@@ -5,6 +5,7 @@
 // - the visitor statistics: made from that log every hour (homelab, Umami), a country but no IPs, at most 90 days
 // - the nightly backups (homelab): 7 daily and 2 weekly copies, so about three weeks more
 // - cookies and third parties: none; fonts and images are served from this site
+import Bolt from '../components/bolt.astro';
 import Page from '../layouts/page.astro';
 import { details, mailHref, telHref } from '../lib/details';
 ---
@@ -14,8 +15,9 @@ import { details, mailHref, telHref } from '../lib/details';
   path="/integritet"
 >
   <div class="page-header">
+    <Bolt />
     <div class="container">
-      <h1>Integritets<span>policy</span></h1>
+      <h1>Integritetspolicy</h1>
       <p>Vi använder dina uppgifter för att svara dig och utföra jobbet. Hemsidan har inga kakor.</p>
     </div>
   </div>
@@ -58,8 +60,8 @@ import { details, mailHref, telHref } from '../lib/details';
 </Page>
 
 <style>
-  .policy { max-width: 45rem; margin: 0 auto; }
-  .policy h2 { font-size: 1.5rem; font-weight: 500; color: var(--gray-900); margin-bottom: .5rem; }
+  .policy { max-width: 45rem; }
+  .policy h2 { font-size: 1.5rem; margin-bottom: .625rem; }
   .policy p { font-size: 1.125rem; color: var(--gray-600); margin-bottom: 1rem; }
   .policy p + h2 { margin-top: 2.5rem; }
   .policy a { color: var(--gray-900); text-decoration: underline; }

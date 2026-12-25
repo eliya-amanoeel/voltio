@@ -1,10 +1,13 @@
 ---
 import { Picture } from 'astro:assets';
-import house from '../assets/house.jpg';
+import breakers from '../assets/breakers.jpg';
 import Icon from '../components/icon.astro';
 import Page from '../layouts/page.astro';
 import { details, telHref } from '../lib/details';
 import { services } from '../lib/services';
+
+const urgent = services.find((service) => service.urgent)!;
+const others = services.filter((service) => !service.urgent);
 ---
 <Page
   title="Voltio EL AB — Elektriker i Södertälje & Stockholm"
@@ -13,39 +16,45 @@ import { services } from '../lib/services';
 >
   <section class="hero-section">
     <div class="container">
-      <div class="hero-split">
-        <div class="hero-split-text">
-          <h1>Välkommen till <span>Voltio EL AB</span>, din eltjänstexpert i Södertälje &amp; Stockholm</h1>
-          <p>Din trygga och erfarna elektriker. Med över 10 års erfarenhet erbjuder vi professionella elinstallationer och moderna tekniska lösningar för både privatpersoner och företag.</p>
-          <div class="hero-cta">
-            <a href={telHref} class="btn btn-blue"><Icon name="phone" size={18} />{details.phone}</a>
-            <a href="/kontakt" class="btn btn-outline">Begär offert</a>
-          </div>
-          <div class="hero-icons">
-            <div class="hero-icon-item"><Icon name="shield" size={32} /><p>Certifierade Elektriker</p></div>
-            <div class="hero-icon-item"><Icon name="clock" size={32} /><p>10+ Års Erfarenhet</p></div>
-            <div class="hero-icon-item"><Icon name="wrench" size={32} /><p>Kvalitet &amp; Säkerhet</p></div>
-          </div>
+      <div class="hero-text">
+        <h1>Välkommen till Voltio EL AB, din eltjänstexpert i Södertälje &amp; Stockholm</h1>
+        <p class="hero-lead">Din trygga och erfarna elektriker. Med över 10 års erfarenhet erbjuder vi professionella elinstallationer och moderna tekniska lösningar för både privatpersoner och företag.</p>
+        <div class="hero-cta">
+          <a href={telHref} class="btn btn-amber"><Icon name="phone" size={18} />{details.phone}</a>
+          <a href="/kontakt" class="btn btn-outline">Begär offert</a>
         </div>
-        <div class="about-img-wrap">
-          <Picture src={house} alt="Ett modernt hus i skymningen, med belysning inomhus, på fasaden och längs gången"
-            formats={['webp']} widths={[400, 700, 1000, 1200]} sizes="(min-width: 900px) 45vw, 95vw" loading="eager" />
+        <div class="hero-facts">
+          <p><Icon name="shield" size={22} />Certifierade Elektriker</p>
+          <p><Icon name="clock" size={22} />10+ Års Erfarenhet</p>
+          <p><Icon name="wrench" size={22} />Kvalitet &amp; Säkerhet</p>
         </div>
       </div>
+    </div>
+    <div class="hero-picture">
+      <Picture src={breakers} alt="En rad säkringar i en elcentral, där en är frånslagen" formats={['webp']}
+        widths={[400, 700, 1000, 1400, 2000]} sizes="(min-width: 1024px) 60vw, 130vw" loading="eager" />
     </div>
   </section>
 
   <section class="section-white">
     <div class="container">
-      <div class="section-center">
+      <div class="services-head">
         <h2>Våra Eltjänster</h2>
         <p>Vi erbjuder ett komplett utbud av professionella eltjänster för hem och företag i Södertälje och Stockholm.</p>
       </div>
       <div class="services-grid">
-        {services.map(({ icon, title, urgent }) => (
-          <a href="/tjanster" class:list={['service-tile', { 'service-tile--urgent': urgent }]}>
-            <Icon name={icon} size={40} />
-            <span>{title}</span>
+        <a href={telHref} class="service-tile service-tile--urgent">
+          <Icon name={urgent.icon} size={64} weight={1.75} />
+          <div>
+            <h3>{urgent.title}</h3>
+            <p>{urgent.summary}</p>
+            <strong>{details.phone}</strong>
+          </div>
+        </a>
+        {others.map(({ id, icon, title }) => (
+          <a href={`/tjanster#${id}`} class="service-tile">
+            <Icon name={icon} size={48} weight={1.75} />
+            <h3>{title}</h3>
           </a>
         ))}
       </div>
@@ -55,83 +64,99 @@ import { services } from '../lib/services';
 
 <style>
   .hero-section {
-    background: linear-gradient(to right, var(--blue-50), var(--blue-100));
-    padding: 5rem 0;
+    --focus: var(--blue-300);
+    position: relative;
+    overflow: hidden;
+    background: var(--gray-900);
+    color: var(--white);
   }
-  .hero-split {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-items: center;
+  .hero-text { padding: 3rem 0 1.5rem; }
+  .hero-text h1 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.5rem); text-wrap: pretty; }
+  .hero-lead {
+    font-size: 1.1875rem;
+    color: var(--gray-300);
+    max-width: 34rem;
+    margin: 1.5rem 0 2rem;
   }
-  @media (min-width: 900px) {
-    .hero-split { grid-template-columns: 1fr 1fr; }
-  }
-  .hero-split-text h1 {
-    font-size: clamp(2.25rem, 5vw, 3rem);
-    font-weight: 500;
-    color: var(--gray-900);
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
-  }
-  .hero-split-text h1 span { color: var(--blue-700); }
-  .hero-split-text > p {
-    font-size: 1.125rem;
-    color: var(--gray-600);
-    margin-bottom: 2rem;
-  }
-  .hero-cta .btn { gap: .5rem; }
-  .hero-cta {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 3rem;
-  }
-  .hero-icons {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    flex-wrap: wrap;
-  }
-  .hero-icon-item { text-align: center; }
-  .hero-icon-item :global(svg) { color: var(--blue-500); margin: 0 auto .5rem; }
-  .hero-icon-item p { font-size: .875rem; color: var(--gray-600); }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: .875rem; }
+  .hero-facts { display: grid; gap: .625rem; margin-top: 2.25rem; }
+  .hero-facts p { display: flex; align-items: center; gap: .5rem; color: var(--gray-200); }
+  .hero-facts :global(svg) { color: var(--blue-500); flex-shrink: 0; }
 
-  .services-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-bottom: 3rem;
+  /* The photo, with the edge of the logo's bolt in blue behind it: at its top on a phone, at its left on a wide screen. */
+  .hero-picture { position: relative; margin-top: 1rem; aspect-ratio: 1; }
+  .hero-picture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top right, var(--blue-800), var(--blue-700) 45%, var(--blue-500));
+    clip-path: var(--bolt-edge-top);
   }
+  .hero-picture img {
+    position: absolute;
+    inset: 10px 0 0;
+    width: 100%;
+    height: calc(100% - 10px);
+    object-fit: cover;
+    object-position: 75% 50%;
+    clip-path: var(--bolt-edge-top);
+  }
+  @media (min-width:1024px) {
+    .hero-section { display: grid; align-items: center; min-height: min(44rem, calc(100vh - 5rem)); }
+    .hero-text { width: calc(45.5vw - max(2rem, 50vw - 38rem)); padding: 3.5rem 0; } /* to the bolt's lowest point */
+    .hero-picture { position: absolute; inset: 0 0 0 auto; width: 55%; margin: 0; aspect-ratio: auto; }
+    .hero-picture::before { clip-path: var(--bolt-edge); }
+    .hero-picture img { inset: 0 0 0 14px; width: calc(100% - 14px); height: 100%; clip-path: var(--bolt-edge); }
+  }
+
+  .services-head { display: grid; gap: 1.25rem 4rem; margin-bottom: 2.5rem; }
+  .services-head p { font-size: 1.1875rem; color: var(--gray-600); max-width: 36rem; }
+
+  /* A tile for each service. The urgent one is large and amber, as everything that calls. */
+  .services-grid { display: grid; gap: .75rem; }
   .service-tile {
-    flex: 0 1 calc(50% - 0.75rem);
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 1.5rem;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 10.5rem;
+    padding: 1.25rem;
     border-radius: var(--radius);
-    border: 1px solid var(--gray-100);
-    color: var(--gray-800);
-    transition: border-color .2s, box-shadow .2s, background .2s;
-  }
-  @media (min-width:640px)  { .service-tile { flex-basis: calc(33.333% - 1rem); } }
-  @media (min-width:1024px) { .service-tile { flex-basis: calc(25% - 1.125rem); } }
-  .service-tile:hover {
-    border-color: var(--blue-200);
-    box-shadow: var(--shadow-md);
     background: var(--blue-50);
+    transition: background .2s, color .2s;
   }
-  .service-tile :global(svg) {
-    color: var(--blue-500);
-    margin-bottom: .75rem;
-    transition: transform .2s;
+  .service-tile h3 { font-size: 1.0625rem; line-height: 1.25; letter-spacing: -.01em; }
+  .service-tile :global(svg) { color: var(--blue-700); transition: color .2s; }
+  .service-tile:hover { background: var(--blue-700); color: var(--white); }
+  .service-tile:hover :global(svg) { color: var(--white); }
+
+  .service-tile--urgent { --focus: var(--gray-900); grid-column: 1 / -1; }
+  .service-tile--urgent,
+  .service-tile--urgent:hover { background: var(--amber-500); color: var(--gray-900); }
+  .service-tile--urgent :global(svg),
+  .service-tile--urgent:hover :global(svg) { color: var(--gray-900); }
+  .service-tile--urgent h3 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -.03em; }
+  .service-tile--urgent p { font-size: 1.1875rem; max-width: 26rem; margin: .75rem 0; }
+  .service-tile--urgent strong {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    letter-spacing: -.035em;
+    line-height: 1.1;
+    white-space: nowrap;
   }
-  .service-tile:hover :global(svg) { transform: scale(1.1); }
-  .service-tile--urgent :global(svg) { color: var(--amber-500); }
-  .service-tile--urgent:hover { border-color: var(--amber-500); background: var(--amber-50); }
-  .service-tile--urgent:hover :global(svg) { color: var(--amber-600); }
-  .service-tile span { font-size: .875rem; line-height: 1.4; color: var(--gray-800); }
+  .service-tile--urgent:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: .15em;
+  }
+
+  @media (min-width:350px)  { .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width:640px)  { .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+  @media (min-width:1024px) {
+    .services-head { grid-template-columns: 1fr 1fr; align-items: end; }
+    .services-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .service-tile { padding: 1.5rem; }
+    .service-tile h3 { font-size: 1.25rem; }
+    .service-tile--urgent { grid-area: 1 / 1 / span 3 / span 2; padding: 2.25rem; }
+    .service-tile--urgent h3 { font-size: 3rem; }
+  }
 </style>

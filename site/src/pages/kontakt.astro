@@ -1,4 +1,5 @@
 ---
+import Bolt from '../components/bolt.astro';
 import ContactForm from '../components/contact-form.astro';
 import Icon from '../components/icon.astro';
 import Page from '../layouts/page.astro';
@@ -12,27 +13,28 @@ const { weekdays, saturday } = details.hours;
   path="/kontakt"
 >
   <div class="page-header">
+    <Bolt />
     <div class="container">
-      <h1>Kontakta <span>Oss</span></h1>
+      <h1>Kontakta Oss</h1>
       <p>Vi finns här för att hjälpa dig med alla dina elbehov.</p>
     </div>
   </div>
 
   <section class="section-white">
-    <div class="container">
-      <div class="contact-info-grid">
+    <div class="container contact">
+      <div>
         <div class="contact-card">
-          <div class="contact-card-title"><Icon name="phone" size={16} />Telefon</div>
-          <a href={telHref}>{details.phone}</a>
+          <div class="contact-card-title"><Icon name="phone" size={20} />Telefon</div>
+          <a href={telHref} class="contact-phone">{details.phone}</a>
           <p class="sub">Akut El Jour 24/7</p>
         </div>
         <div class="contact-card">
-          <div class="contact-card-title"><Icon name="mail" size={16} />E-post</div>
+          <div class="contact-card-title"><Icon name="mail" size={20} />E-post</div>
           <a href={mailHref}>{details.email}</a>
           <p class="sub">Svar inom 24 timmar</p>
         </div>
         <div class="contact-card">
-          <div class="contact-card-title"><Icon name="clock" size={16} />Öppettider</div>
+          <div class="contact-card-title"><Icon name="clock" size={20} />Öppettider</div>
           <span class="contact-hours-primary">Mån - Fre: {weekdays.opens} - {weekdays.closes}</span>
           <p class="sub">Lördag: {saturday.opens} - {saturday.closes}</p>
           <p class="sub">Söndag: Akut El Jour</p>
@@ -48,46 +50,26 @@ const { weekdays, saturday } = details.hours;
 </Page>
 
 <style>
-  .contact-info-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    margin-bottom: 2rem;
-  }
-  @media (min-width:640px) { .contact-info-grid { grid-template-columns: repeat(3,1fr); } }
+  .contact { display: grid; gap: 3rem 5rem; align-items: start; }
+  @media (min-width:1024px) { .contact { grid-template-columns: 2fr 3fr; } }
 
-  .contact-card {
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--radius);
-    padding: 1.25rem 1.5rem;
+  .contact-card { padding: 1.75rem 0; border-top: 1px solid var(--gray-300); }
+  .contact-card:first-child { border: none; padding-top: 0; }
+  .contact-card-title { display: flex; align-items: center; gap: .625rem; font-weight: 600; margin-bottom: .625rem; }
+  .contact-card-title :global(svg) { color: var(--blue-700); }
+  .contact-card :is(a, .contact-hours-primary) { display: block; font-size: 1.375rem; font-weight: 500; }
+  .contact-card a          { transition: color .2s; }
+  .contact-card a:hover    { color: var(--blue-700); }
+  .contact-card .contact-phone {
+    font-size: clamp(2rem, 3.4vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.2;
+    white-space: nowrap;
   }
-  .contact-card-title {
-    display: flex;
-    align-items: center;
-    gap: .5rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--gray-900);
-    margin-bottom: .75rem;
-  }
-  .contact-card-title :global(svg) { color: var(--blue-500); }
-  .contact-card a         { color: var(--gray-600); transition: color .2s; }
-  .contact-card a:hover   { color: var(--blue-700); }
-  .contact-card .sub      { font-size: .875rem; color: var(--gray-600); margin-top: .25rem; }
-  .contact-card p         { color: var(--gray-600); font-size: .875rem; line-height: 1.8; }
-  .contact-hours-primary  { display: block; color: var(--gray-600); margin-bottom: .25rem; }
+  .contact-card .sub { font-size: 1.0625rem; color: var(--gray-600); margin-top: .25rem; }
 
-  .form-section {
-    padding-top: 3rem;
-    margin-top: 1rem;
-    border-top: 1px solid var(--gray-200);
-  }
-  .form-section h2 {
-    font-size: 1.875rem;
-    font-weight: 500;
-    color: var(--gray-900);
-    text-align: center;
-    margin-bottom: 2rem;
-  }
+  .form-section { background: var(--blue-50); border-radius: var(--radius); padding: clamp(1.25rem, 4vw, 3rem); }
+  @media (max-width:639px) { .form-section { margin: 0 -1.25rem; border-radius: 0; padding-block: 2.5rem; } }
+  .form-section h2 { margin-bottom: 1.75rem; }
 </style>

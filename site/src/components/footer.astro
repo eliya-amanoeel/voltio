@@ -7,9 +7,9 @@ import Icon from './icon.astro';
   <div class="container">
     <div class="footer-inner">
       <div class="footer-row">
-        <div class="footer-contact-item"><Icon name="phone" size={16} /><a href={telHref}>{details.phone}</a></div>
-        <div class="footer-contact-item"><Icon name="mail" size={16} /><a href={mailHref}>{details.email}</a></div>
-        <div class="footer-contact-item"><Icon name="company" size={16} /><span>Org.nr: {details.orgNumber}</span></div>
+        <div class="footer-contact-item"><Icon name="phone" size={20} /><a href={telHref}>{details.phone}</a></div>
+        <div class="footer-contact-item"><Icon name="mail" size={20} /><a href={mailHref}>{details.email}</a></div>
+        <div class="footer-contact-item"><Icon name="company" size={20} /><span>Org.nr: {details.orgNumber}</span></div>
       </div>
       <hr class="footer-sep" />
       <p class="footer-copy">© 2026 {details.company}. Alla rättigheter förbehållna. <a href="/integritet">Integritetspolicy</a></p>
@@ -18,24 +18,23 @@ import Icon from './icon.astro';
 </footer>
 
 <style>
-  .site-footer { background: var(--gray-900); color: var(--white); }
-  .footer-inner { padding: 3rem 0; }
+  .site-footer { --focus: var(--blue-300); background: var(--gray-900); color: var(--white); }
+  .footer-inner { padding: clamp(3rem, 5vw, 4.5rem) 0 2rem; }
   .footer-row {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 2rem;
+    gap: 1.25rem;
   }
-  @media (min-width:640px) {
+  @media (min-width:768px) {
     .footer-row { flex-direction: row; justify-content: space-between; align-items: center; }
   }
-  .footer-contact-item { display: flex; align-items: center; color: var(--gray-300); }
-  .footer-contact-item :global(svg)            { margin-right: .75rem; flex-shrink: 0; }
-  .footer-contact-item a              { color: var(--gray-300); transition: color .2s; }
-  .footer-contact-item a:hover        { color: var(--blue-300); }
+  .footer-contact-item { display: flex; align-items: center; font-size: 1.25rem; font-weight: 500; }
+  .footer-contact-item :global(svg) { margin-right: .75rem; flex-shrink: 0; color: var(--blue-500); }
+  .footer-contact-item a       { transition: color .2s; }
+  .footer-contact-item a:hover { color: var(--blue-300); }
 
-  .footer-sep  { border: none; border-top: 1px solid var(--gray-700); margin: 2rem 0; }
-  .footer-copy { color: var(--gray-400); font-size: .875rem; text-align: center; }
+  .footer-sep  { border: none; border-top: 1px solid var(--gray-700); margin: 2.5rem 0 1.5rem; }
+  .footer-copy { color: var(--gray-400); font-size: .9375rem; }
   .footer-copy a { color: var(--gray-300); text-decoration: underline; white-space: nowrap; }
   .footer-copy a:hover { color: var(--blue-300); }
 </style>

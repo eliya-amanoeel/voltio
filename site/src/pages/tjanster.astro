@@ -1,4 +1,5 @@
 ---
+import Bolt from '../components/bolt.astro';
 import Icon from '../components/icon.astro';
 import Page from '../layouts/page.astro';
 import { services } from '../lib/services';
@@ -9,8 +10,9 @@ import { services } from '../lib/services';
   path="/tjanster"
 >
   <div class="page-header">
+    <Bolt />
     <div class="container">
-      <h1>Våra <span>Eltjänster</span></h1>
+      <h1>Våra Eltjänster</h1>
       <p>Ett komplett utbud av professionella eltjänster för privatpersoner och företag i Södertälje och Stockholm.</p>
     </div>
   </div>
@@ -18,10 +20,10 @@ import { services } from '../lib/services';
   <section class="section-white">
     <div class="container">
       <div class="service-cards-grid">
-        {services.map(({ icon, title, summary, urgent, features, details }) => (
-          <div class:list={['service-card', { 'service-card--urgent': urgent }]}>
+        {services.map(({ id, icon, title, summary, urgent, features, details }) => (
+          <div id={id} class:list={['service-card', { 'service-card--urgent': urgent }]}>
             <div class="service-card-head">
-              <Icon name={icon} size={32} />
+              <Icon name={icon} size={48} weight={1.75} />
               <h2>{title}</h2>
             </div>
             <p class="service-card-desc">{summary}</p>
@@ -51,64 +53,70 @@ import { services } from '../lib/services';
 </Page>
 
 <style>
-  .service-cards-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  @media (min-width:768px) {
-    .service-cards-grid { grid-template-columns: repeat(2,1fr); }
-    .service-cards-grid > *:last-child:nth-child(odd) {
-      grid-column: 1 / -1;
-      max-width: calc(50% - 0.75rem);
-      justify-self: center;
-    }
-  }
-
+  /* A tile for each service, as on Hem. The urgent one is amber and as wide as the page. */
+  .service-cards-grid { display: grid; gap: .75rem; }
   .service-card {
-    background: var(--white);
-    border: 1px solid var(--gray-200);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    transition: box-shadow .2s;
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border-radius: var(--radius);
+    background: var(--blue-50);
+    scroll-margin-top: 6.5rem; /* clear of the header, which stays at the top */
   }
-  .service-card:hover { box-shadow: var(--shadow-lg); }
+  /* The service a tile on Hem led to: outlined for 3 seconds, then the outline fades. */
+  .service-card:target { outline: 3px solid transparent; animation: card-found 4s; }
+  @keyframes card-found { 0%, 75% { outline-color: var(--blue-700); } }
+  .service-card-head :global(svg) { color: var(--blue-700); margin-bottom: 1.5rem; }
+  .service-card-head h2 { font-size: 1.625rem; margin-bottom: .625rem; }
+  .service-card-desc { color: var(--gray-700); font-size: 1.0625rem; }
+  .service-card .service-features { grid-template-columns: 1fr; margin: 1.25rem 0; }
+  .service-card .service-feature span { color: var(--gray-900); font-weight: 500; }
+  .service-card > :global(button) { margin-top: auto; align-self: flex-start; }
 
-  .service-card-head {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    margin-bottom: .5rem;
+  .service-card--urgent { --focus: var(--gray-900); background: var(--amber-500); }
+  .service-card--urgent h2 { font-size: clamp(2rem, 4vw, 3rem); }
+  .service-card--urgent .service-card-desc,
+  .service-card--urgent .modal-details,
+  .service-card--urgent :global(:is(svg, .service-read-more, .service-read-more:hover)) { color: var(--gray-900); }
+
+  @media (min-width:640px) {
+    .service-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .service-card--urgent {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 3rem;
+    }
+    .service-card--urgent > :global(*) { grid-column: 1; }
+    .service-card--urgent .service-features {
+      grid-area: 1 / 2 / span 3;
+      align-self: end;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 1rem;
+      margin: 0 0 .625rem;
+    }
+    .service-card--urgent > :global(button) { margin-top: 1rem; justify-self: start; }
   }
-  .service-card-head :global(svg) { color: var(--blue-500); flex-shrink: 0; }
-  .service-card--urgent { border-left: 3px solid var(--amber-500); }
-  .service-card--urgent .service-card-head :global(svg) { color: var(--amber-500); }
-  .service-card-head h2 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--gray-900);
-  }
-  .service-card-desc { color: var(--gray-600); margin-bottom: 1rem; font-size: .9rem; }
+  @media (min-width:1024px) { .service-cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
   .service-features {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: .5rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: .5rem 1rem;
   }
   .service-feature {
     display: flex;
     align-items: center;
     gap: .5rem;
   }
-  .service-feature :global(svg)  { color: var(--blue-500); flex-shrink: 0; }
-  .service-feature span { color: var(--gray-600); font-size: .875rem; }
+  .service-feature :global(svg)  { color: var(--blue-700); flex-shrink: 0; }
+  .service-feature span { color: var(--gray-600); }
 
   /* "Läs mer": the popup */
   .modal {
     width: calc(100% - 2rem);
-    max-width: 540px;
+    max-width: 600px;
     max-height: 90vh;
     margin: auto;
     border: none;
@@ -141,7 +149,8 @@ import { services } from '../lib/services';
     border: none;
     cursor: pointer;
     color: var(--gray-600);
-    padding: .25rem;
+    padding: .75rem;
+    margin: -.5rem;
     line-height: 0;
     border-radius: 4px;
   }
@@ -154,17 +163,16 @@ import { services } from '../lib/services';
     margin-bottom: .75rem;
     padding-right: 2rem;
   }
-  .modal-head :global(svg) { color: var(--blue-500); flex-shrink: 0; }
-  .modal-head h2 { font-size: 1.25rem; font-weight: 600; color: var(--gray-900); }
+  .modal-head :global(svg) { color: var(--blue-700); flex-shrink: 0; }
+  .modal-head h2 { font-size: 1.5rem; }
 
   .modal-desc {
-    color: var(--gray-600);
-    font-size: .9rem;
+    color: var(--gray-700);
+    font-size: 1.0625rem;
     margin-bottom: 1rem;
   }
   .modal-details {
     color: var(--gray-600);
-    font-size: .9rem;
     line-height: 1.65;
     padding-top: 1rem;
     border-top: 1px solid var(--gray-200);
@@ -175,21 +183,22 @@ import { services } from '../lib/services';
     display: inline-flex;
     align-items: center;
     gap: .3rem;
-    margin-top: .875rem;
+    min-height: 2.75rem;
     padding: 0;
     background: none;
     border: none;
     color: var(--blue-700);
-    font-size: .875rem;
-    font-weight: 500;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    font-family: inherit;
+    white-space: nowrap;
     cursor: pointer;
-    align-self: flex-end;
+    justify-self: start;
   }
   :global(.service-read-more:hover) { color: var(--blue-800); }
 
   /* "Läs mer" where the popup is not used: the text opens in the card. */
-  .service-more { display: flex; flex-direction: column; margin-top: .875rem; }
-  .service-more :global(.service-read-more) { display: flex; justify-content: flex-end; margin-top: 0; list-style: none; }
+  .service-more :global(.service-read-more) { display: flex; list-style: none; }
   .service-more :global(.service-read-more)::-webkit-details-marker { display: none; }
   .service-more .modal-details { margin-top: .875rem; }
 </style>

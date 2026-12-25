@@ -1,5 +1,6 @@
 ---
 // Where the contact form leads when the message was sent. Search engines are asked not to list it (lib/listed.ts).
+import Bolt from '../components/bolt.astro';
 import Page from '../layouts/page.astro';
 ---
 <Page
@@ -8,6 +9,7 @@ import Page from '../layouts/page.astro';
   path="/tack"
 >
   <div class="page-header">
+    <Bolt />
     <div class="container">
       <h1>Tack!</h1>
       <p>Ditt meddelande har skickats. Vi återkommer så snart som möjligt.</p>
@@ -15,7 +17,7 @@ import Page from '../layouts/page.astro';
   </div>
 
   <section class="section-white">
-    <div class="container section-center">
+    <div class="container">
       <a href="/" class="btn btn-blue">Till startsidan</a>
     </div>
   </section>
